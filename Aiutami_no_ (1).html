@@ -58,6 +58,73 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--blu);outli
 .hide{display:none!important}a.o{text-decoration:none}.cy{--c:#e0b000}.ck{--c:#9aa0aa}
 .tb{display:flex;gap:8px;margin-bottom:12px}.tb .o{justify-content:center;text-align:center}
 .mn{display:flex;gap:6px;justify-content:center}.mn div{text-align:center;font-size:12px;color:var(--mut);flex:1}.mn svg{width:100%;max-width:170px;height:auto}
+.chips3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.chip3{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.chip3 small{display:block;color:var(--mut);font-size:12px;line-height:1.2}
+.chip3 b{font:800 22px/1.1 'Barlow Condensed'}
+.pc{border:0;border-radius:16px;padding:16px 14px;color:#fff;text-align:left;font:inherit;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;box-shadow:0 4px 0 #0003}
+.pc:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+.pc .ic{font-size:28px}.pc h2{font-size:24px;font-weight:800;line-height:1}.pc small{font-size:13px;opacity:.92}
+.ttl{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ttl .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;color:#fff;flex:none}
+.ttl h2{font-size:30px;font-weight:800}
+.st{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;font:600 15px/1.3 Barlow;cursor:pointer}
+.st i{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--mut);display:grid;place-items:center;font-style:normal;font-size:14px;color:transparent;margin-top:1px}
+.st.on{opacity:.6;text-decoration:line-through}.st.on i{background:var(--grn);border-color:var(--grn);color:#fff}
+.dr{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.dr h3{font-size:21px;font-weight:700}
+.dr .v{font:800 34px/1.1 'Barlow Condensed';color:#fff;margin-top:4px}
+.dr .ml{color:var(--grn);font-weight:700}
+.dr .n{color:var(--mut);font-size:14px;margin-top:2px}
+.tmp{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.tmp b{font:800 44px/1 'Barlow Condensed';min-width:90px}
+.tmp button,.tm button{border:0;background:var(--red);color:#fff;border-radius:10px;padding:10px 14px;font:700 15px Barlow;cursor:pointer}
+.tmp.fire{border-color:var(--red);animation:bl .5s steps(2) infinite}
+@keyframes bl{50%{background:#5a1216}}
+@media (prefers-reduced-motion:reduce){.tmp.fire{animation:none}}
+.big{border:0;border-radius:18px;padding:20px 16px;color:#fff;text-align:left;font:inherit;width:100%;display:flex;gap:14px;align-items:center;cursor:pointer;box-shadow:0 4px 0 #0003;margin-bottom:12px}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+.big .ic{font-size:38px}.big h2{font-size:28px;font-weight:800;line-height:1}.big small{font-size:14px;opacity:.93;display:block;margin-top:4px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.chip{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.chip small{display:block;color:var(--mut);font-size:12px;line-height:1.2}
+.chip b{font:700 18px/1.15 'Barlow Condensed'}
+.chip.w{grid-column:1/-1;border-color:var(--amb)}
+details{background:var(--card);border:2px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:13px 14px;font:800 22px 'Barlow Condensed';display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:700 24px Barlow;color:var(--mut)}
+details[open] summary:after{content:'–'}
+details>div{padding:0 12px 12px}
+summary:focus-visible{outline:3px solid var(--blu);outline-offset:1px}
+.dg{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:11px 12px;margin-bottom:10px}
+.dg h3{font-size:21px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.dg .tag{font:700 13px Barlow;color:var(--c);white-space:nowrap}
+.dg .d{font-weight:700;margin-top:2px}.dg .n{color:var(--mut);font-size:14px;margin-top:3px}
+.l0{--c:var(--grn)}.l1{--c:var(--amb)}.l2{--c:var(--red)}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fl button{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:6px 12px;font:600 14px Barlow;cursor:pointer}
+.fl button.on{background:var(--red);border-color:var(--red)}
+.rs{border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:600}
+.rs b{font:800 26px/1.1 'Barlow Condensed';display:block}
+.tm{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.tm b{font:800 44px/1 'Barlow Condensed';min-width:100px}
+.rm{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;font-weight:600}
+.rm b{font:800 20px 'Barlow Condensed';min-width:56px}
+.rm.done{border-color:var(--grn);background:#2bb67322}
+.rm.next{border-color:var(--amb)}
+.t13{background:#c2255c}
+.wn{position:fixed;inset:0;z-index:50;background:#000b;display:flex;align-items:center;justify-content:center;padding:16px}
+.wn>div{background:var(--card);border:2px solid var(--red);border-radius:18px;max-width:460px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:18px 16px;box-shadow:0 10px 40px #000a}
+.wn h2{font-size:32px;font-weight:800;margin-bottom:2px}
+.wn .sub{color:var(--mut);font-size:14px;margin-bottom:12px}
+.wn ul{list-style:none;margin:0 0 14px;padding:0}
+.wn li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.wn li .ic{font-size:24px;flex:none;width:30px;text-align:center}
+.wn li b{font:700 19px 'Barlow Condensed';display:block}.wn li span{color:var(--mut);font-size:14px}
+.wn button{width:100%;border:0;background:var(--red);color:#fff;border-radius:14px;padding:15px;font:800 22px 'Barlow Condensed';cursor:pointer;letter-spacing:.3px}
+.wn button:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.wn .by{text-align:center;color:var(--mut);font-size:12px;margin-top:10px}
 .rg{fill:var(--line);stroke:var(--mut);stroke-width:1.5;cursor:pointer}.rg:hover{opacity:.75}.rg.on{fill:var(--red);stroke:var(--hd)}
 </style>
 </head>
@@ -67,34 +134,47 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--blu);outli
   <svg class="ecg" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18H90l8-4 8 4h20l6-14 8 28 8-14h24l8-5 8 5h200"/></svg>
 </header>
 <main id="m"></main>
+<div class="wn hide" id="wn" role="dialog" aria-modal="true" aria-labelledby="wnt"><div>
+<h2 id="wnt">Novità</h2><div class="sub">Cosa c’è di nuovo in Aiutami no!</div>
+<ul>
+<li><span class="ic">🧸</span><div><b>Pedicard</b><span>Pediatrico: 7 schede interattive (arresto, anafilassi, convulsioni, asma, ipoglicemia, shock e sepsi, intubazione) con dosi dal peso e scelta del tubo.</span></div></li>
+<li><span class="ic">🤰</span><div><b>Gravidanza e parto</b><span>Adattamenti e farmaci in base alla settimana, emergenze in gravidanza e parto in urgenza con timer.</span></div></li>
+<li><span class="ic">🚑</span><div><b>TRENAU</b><span>Nuovo algoritmo nelle Scale: grado A, B o C del trauma e centro di destinazione.</span></div></li>
+<li><span class="ic">♥</span><div><b>Scale e triage</b><span>Triage FAST e START, RACE, Rankin e centralizzazione stroke.</span></div></li>
+<li><span class="ic">‹</span><div><b>Tasto indietro</b><span>Il tasto indietro del telefono ora torna alla pagina precedente.</span></div></li>
+</ul>
+<button id="wnok" type="button">Ho capito</button>
+<div class="by">Contenuti indicativi: verifica sempre con il medico e i protocolli. By Paolo Gemma</div>
+</div></div>
 <div class="bar hide" id="bar"><div><div class="tot" id="tot"></div><div class="int" id="int"></div><button class="rst" id="rst">Azzera</button></div></div>
 <script>
 const $=s=>document.querySelector(s),m=$('#m'),bar=$('#bar');
 const N=v=>parseFloat(String(v).replace(',','.'));
 const f=(x,d=1)=>(Math.round(x*10**d)/10**d).toLocaleString('it-IT');
-let stack=[];
+let stack=[],xt=null;
 function go(fn,title){stack.push([fn,title]);show(fn,title);try{location.hash='p'+stack.length}catch(e){}}
 const depth=()=>{const x=/^#p(\d+)$/.exec(location.hash);return x?+x[1]:0};
-function show(fn,title){m.innerHTML='';bar.classList.add('hide');$('#ttl').textContent=title||'AIUTAMI NO!';$('#back').style.display=stack.length?'block':'none';fn();scrollTo(0,0)}
+function show(fn,title){clearInterval(xt);m.innerHTML='';bar.classList.add('hide');$('#ttl').textContent=title||'AIUTAMI NO!';$('#back').style.display=stack.length?'block':'none';fn();scrollTo(0,0)}
 $('#back').onclick=()=>{if(!stack.length)return;stack.pop();const t=stack[stack.length-1];t?show(...t):show(home);try{if(depth()==stack.length+1)history.back()}catch(e){}};
 addEventListener('hashchange',()=>{const d=depth();if(d==stack.length)return;
 if(d<stack.length){while(stack.length>d)stack.pop();const t=stack[stack.length-1];t?show(...t):show(home)}
 else{try{history.back()}catch(e){}}});
 function home(){stack=[];$('#back').style.display='none';m.innerHTML=`<div class="grid">
-<button class="tile t1" data-k="scale"><span class="ic">♥</span><div><h2>SCALE</h2><small>GCS, qSOFA, Shock Index, NIHSS, MEWS, RACE, Rankin, FAST, START</small></div></button>
+<button class="tile t1" data-k="scale"><span class="ic">♥</span><div><h2>SCALE</h2><small>GCS, qSOFA, Shock Index, NIHSS, MEWS, RACE, Rankin, FAST, START, TRENAU</small></div></button>
 <button class="tile t2" data-k="dil"><span class="ic">💧</span><div><h2>DILUIZIONI</h2><small>Volumi e velocità di infusione</small></div></button>
 <button class="tile t3" data-k="int"><span class="ic">⚠</span><div><h2>INTERAZIONI</h2><small>Controllo tra due farmaci</small></div></button>
 <button class="tile t4" data-k="eta"><span class="ic">📅</span><div><h2>ETÀ</h2><small>Da data di nascita</small></div></button>
 <button class="tile t5" data-k="pron"><span class="ic">💊</span><div><h2>PRONTUARIO</h2><small>Posologia e modalità</small></div></button>
-<button class="tile t6" data-k="ped"><span class="ic">🧸</span><div><h2>PEDIATRICO</h2><small>Apgar, FLACC, Wong-Baker, dosi/kg</small></div></button>
+<button class="tile t6" data-k="ped"><span class="ic">🧸</span><div><h2>PEDIATRICO</h2><small>Apgar, FLACC, Wong-Baker, dosi/kg, Pedicard</small></div></button>
 <button class="tile t8" data-k="ant"><span class="ic">💉</span><div><h2>ANTIDOTI</h2><small>Intossicazione da farmaci e sostanze</small></div></button>
 <button class="tile t9" data-k="ust"><span class="ic">🔥</span><div><h2>USTIONI</h2><small>BSA adulto/pediatrico e liquidi</small></div></button>
 <button class="tile t10" data-k="fio"><span class="ic">🫁</span><div><h2>FiO₂</h2><small>Stima in base al device O₂</small></div></button>
 <button class="tile t12" data-k="vent"><span class="ic">🌬</span><div><h2>VENTILAZIONE</h2><small>Modalità, parametri ed emogas</small></div></button>
+<button class="tile t13" data-k="gr"><span class="ic">🤰</span><div><h2>GRAVIDANZA</h2><small>Farmaci per settimana e parto in urgenza</small></div></button>
 <button class="tile t7" data-k="cav"><span class="ic">☎</span><div><h2>CENTRI ANTIVELENI</h2><small>Numeri dei CAV italiani</small></div></button>
 <button class="tile t11" data-k="rip"><span class="ic">📋</span><div><h2>RIPASSINO?</h2><small>Procedure 118 Toscana, per problema</small></div></button></div>
 <p class="note">Strumento di supporto: non sostituisce il giudizio clinico né i protocolli del tuo reparto. Verifica sempre i calcoli prima di somministrare.</p><p class="note" style="border:0;padding:0;margin-top:6px;text-align:center">By Paolo Gemma</p>`;
-m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;go({scale:scaleMenu,dil:dilView,int:intView,eta:etaView,pron:pronView,ped:pedMenu,cav:cavView,ant:antiView,ust:ustView,fio:fioView,vent:ventView,rip:ripView}[k],{scale:'SCALE',dil:'DILUIZIONI',int:'INTERAZIONI',eta:'CALCOLO ETÀ',pron:'PRONTUARIO',ped:'PEDIATRICO',cav:'ANTIVELENI',ant:'ANTIDOTI',ust:'USTIONI',fio:'FiO₂',vent:'VENTILAZIONE',rip:'RIPASSINO?'}[k])})}
+m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;go({scale:scaleMenu,dil:dilView,int:intView,eta:etaView,pron:pronView,ped:pedMenu,cav:cavView,ant:antiView,ust:ustView,fio:fioView,vent:ventView,rip:ripView,gr:()=>GR.menu()}[k],{scale:'SCALE',dil:'DILUIZIONI',int:'INTERAZIONI',eta:'CALCOLO ETÀ',pron:'PRONTUARIO',ped:'PEDIATRICO',cav:'ANTIVELENI',ant:'ANTIDOTI',ust:'USTIONI',fio:'FiO₂',vent:'VENTILAZIONE',rip:'RIPASSINO?',gr:'GRAVIDANZA E PARTO'}[k])})}
 
 /* ---------- SCALE ---------- */
 const Y=[['No',0],['Sì',1]];
@@ -140,8 +220,8 @@ rankin:{t:'Rankin (mRS)',d:'Disabilità, 0–5',g:[['Rankin modificata',[['0 –
 i:s=>s<=2?['Autonomo/a nelle attività quotidiane',0]:s==3?['Moderata: cammina senza assistenza',1]:s==4?['Moderatamente grave: non cammina senza aiuto',2]:['Grave: costretto/a a letto, incontinente',3]}
 };
 function scaleMenu(){
-m.innerHTML='<div class="list">'+Object.entries(SC).map(([k,v])=>`<button class="tile" data-k="${k}"><div><h2>${v.t}</h2><small>${v.d}</small></div><span class="pill">›</span></button>`).join('')+'<button class="tile" data-k="stk"><div><h2>Centralizzazione stroke</h2><small>RACE + Rankin + tempi: Grosseto o Siena?</small></div><span class="pill">›</span></button><button class="tile" data-k="si"><div><h2>Shock Index</h2><small>FC / PAS</small></div><span class="pill">›</span></button><button class="tile" data-k="fast"><div><h2>Triage FAST</h2><small>Percorso rapido: verde, giallo, rosso</small></div><span class="pill">›</span></button><button class="tile" data-k="start"><div><h2>Triage START</h2><small>Maxi-emergenza: verde, giallo, rosso, nero</small></div><span class="pill">›</span></button></div>';
-m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;k=='stk'?go(strokeView,'CENTRALIZZAZIONE STROKE'):k=='fast'?go(fastView,'TRIAGE FAST'):k=='start'?go(startView,'TRIAGE START'):k=='si'?go(siView,'SHOCK INDEX'):go(()=>scaleView(k),SC[k].t.toUpperCase())})}
+m.innerHTML='<div class="list">'+Object.entries(SC).map(([k,v])=>`<button class="tile" data-k="${k}"><div><h2>${v.t}</h2><small>${v.d}</small></div><span class="pill">›</span></button>`).join('')+'<button class="tile" data-k="stk"><div><h2>Centralizzazione stroke</h2><small>RACE + Rankin + tempi: Grosseto o Siena?</small></div><span class="pill">›</span></button><button class="tile" data-k="si"><div><h2>Shock Index</h2><small>FC / PAS</small></div><span class="pill">›</span></button><button class="tile" data-k="fast"><div><h2>Triage FAST</h2><small>Percorso rapido: verde, giallo, rosso</small></div><span class="pill">›</span></button><button class="tile" data-k="start"><div><h2>Triage START</h2><small>Maxi-emergenza: verde, giallo, rosso, nero</small></div><span class="pill">›</span></button><button class="tile" data-k="trenau"><div><h2>TRENAU</h2><small>Trauma: grado A, B o C e centro di destinazione</small></div><span class="pill">›</span></button></div>';
+m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;k=='stk'?go(strokeView,'CENTRALIZZAZIONE STROKE'):k=='fast'?go(fastView,'TRIAGE FAST'):k=='start'?go(startView,'TRIAGE START'):k=='trenau'?go(trenauView,'TRENAU'):k=='si'?go(siView,'SHOCK INDEX'):go(()=>scaleView(k),SC[k].t.toUpperCase())})}
 function scaleView(k){
 const S=SC[k]||PS[k],sel={};
 m.innerHTML=S.g.map((g,gi)=>`<div class="g"><h3>${g[0]}</h3><div class="opts">${g[1].map((o,oi)=>`<button class="o" data-g="${gi}" data-s="${o[1]}">${o[0]}<b>${o[1]}</b></button>`).join('')}</div></div>`).join('');
@@ -389,8 +469,8 @@ const PD=[ // farmaco, dose/kg, unità, min, max, nota
 ['Glucosio 10% (ipoglicemia)',2,'ml',0,250,'EV lento, ripetibile'],
 ['Bolo SF 0,9%',20,'ml',0,1000,'10 ml/kg se cardiopatico; rivaluta dopo ogni bolo']];
 function pedMenu(){
-m.innerHTML='<div class="list">'+Object.entries(PS).map(([k,v])=>`<button class="tile" data-k="${k}"><div><h2>${v.t}</h2><small>${v.d}</small></div><span class="pill">›</span></button>`).join('')+'<button class="tile" data-k="dose"><div><h2>Dosi per kg</h2><small>Farmaci di emergenza dal peso</small></div><span class="pill">›</span></button></div>';
-m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;k=='dose'?go(doseView,'DOSI PER KG'):go(()=>scaleView(k),PS[k].t.toUpperCase())})}
+m.innerHTML='<div class="list">'+Object.entries(PS).map(([k,v])=>`<button class="tile" data-k="${k}"><div><h2>${v.t}</h2><small>${v.d}</small></div><span class="pill">›</span></button>`).join('')+'<button class="tile" data-k="cards"><div><h2>Pedicard</h2><small>Schede interattive con dosi dal peso, anche intubazione</small></div><span class="pill">›</span></button><button class="tile" data-k="dose"><div><h2>Dosi per kg</h2><small>Farmaci di emergenza dal peso</small></div><span class="pill">›</span></button></div>';
+m.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const k=b.dataset.k;k=='dose'?go(doseView,'DOSI PER KG'):k=='cards'?go(()=>pediOpen(null),'PEDICARD'):go(()=>scaleView(k),PS[k].t.toUpperCase())})}
 function doseView(){
 m.innerHTML=`<div class="g"><div class="row">${inp('pw','Peso (kg)')}${inp('pa','Età (anni, per stima peso)')}</div><div id="pn" style="margin-top:8px;color:var(--mut);font-size:14px"></div><label for="pf">Cerca farmaco</label><input id="pf" placeholder="es. midazolam" autocomplete="off"></div><div id="pr"></div><div id="po"></div>
 <p class="note">Dosi indicative: verifica sempre scheda tecnica e protocolli pediatrici locali. Stima del peso = 2 × (età + 4), valida da 1 a 10 anni.</p>`;
@@ -718,6 +798,264 @@ const un=$('#un');if(un)un.onclick=()=>{cur=path.pop()[2];draw()};
 };
 $('#rst').onclick=()=>{path=[];cur='cam';draw();scrollTo(0,0)};
 draw()}
+
+
+/* ---------- TRENAU ---------- */
+function trenauView(){
+const GRP=[
+['A','Grado A · instabile nonostante la rianimazione',[
+'PAS < 90 mmHg nonostante rianimazione preospedaliera (vasopressori, più di 1 litro di cristalloidi)',
+'Trasfusione preospedaliera necessaria',
+'SpO₂ < 90% nonostante ventilazione o ossigeno ad alto flusso']],
+['B','Grado B · stabilizzato dopo la rianimazione o criteri anatomici',[
+'Insufficienza respiratoria stabilizzata (SpO₂ ≥ 90%)',
+'Ipotensione corretta con la rianimazione (PAS > 90 mmHg)',
+'Trauma cranico con GCS < 13 o GCS motorio < 5',
+'GCS < 9 (trauma cranico)',
+'Sospetto trauma vertebro-midollare',
+'Ferita penetrante di testa, collo, torace, addome o prossimale a gomiti e ginocchia',
+'Volet toracico o fratture costali multiple',
+'Amputazione, scollamento o schiacciamento di un arto',
+'Sospetto trauma grave del bacino']],
+['C','Grado C · stabile, cinetica, età o anamnesi a rischio',[
+'Caduta da più di 6 metri',
+'Eiezione, proiezione, schiacciamento o blast',
+'Passeggero deceduto o traumatizzato grave nello stesso veicolo',
+'Alta cinetica: forte deformazione del veicolo, mancato uso di cintura o casco',
+'Età < 5 anni o > 65 anni',
+'Gravidanza',
+'Disturbi della coagulazione']]];
+const sel=new Set();
+m.innerHTML='<div class="g" style="border-color:var(--amb)"><small style="color:var(--mut)">Segna i criteri presenti dopo la rianimazione preospedaliera: il grado più alto decide la destinazione.</small></div>'+
+GRP.map(g=>`<div class="g"><h3>${g[1]}</h3><div class="opts" style="flex-direction:column">${g[2].map((t,i)=>`<button class="o" data-k="${g[0]}${i}" aria-pressed="false" style="flex:none;width:100%">${t}</button>`).join('')}</div></div>`).join('')+
+'<p class="note">Basato sul sistema TRENAU (rete dei traumi delle Alpi del Nord francesi) e sulle raccomandazioni SIOT. La destinazione reale dipende dalla rete regionale (per esempio CTS, CTZ e PST): conferma con il tuo protocollo e con la centrale.</p>';
+const upd=()=>{const has=g=>[...sel].some(k=>k[0]==g);let c='c',t='–',h='Seleziona i criteri presenti';
+if(has('A')){c='c3';t='A';h='Grado A<span>Trauma center più vicino (livello I, II o III). Se serve una sosta tecnica in un III livello, trasferimento rapido a un livello superiore.</span>'}
+else if(has('B')){c='c2';t='B';const I=sel.has('B3')||sel.has('B4');h='Grado B<span>'+(I?'Trauma center di I livello (GCS < 9 o lesione midollare).':'Trauma center di I o II livello (Trauma Team).')+'</span>'}
+else if(has('C')){c='c1';t='C';h='Grado C<span>Trauma center di I, II o III livello, indifferentemente.</span>'}
+else if(sel.size==0){}
+bar.className='bar '+c;$('#tot').innerHTML=t;$('#int').innerHTML=h};
+m.querySelectorAll('.o').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sel.has(k)){sel.delete(k);b.classList.remove('on')}else{sel.add(k);b.classList.add('on')}b.setAttribute('aria-pressed',sel.has(k));upd()});
+$('#rst').onclick=()=>{sel.clear();m.querySelectorAll('.o').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});upd();scrollTo(0,0)};
+upd()}
+
+/* ---------- PEDICARD ---------- */
+const pediOpen=(()=>{
+const CARDS=[
+{id:'arr',t:'Arresto cardiaco',s:'RCP, adrenalina, shock',ic:'♥',c:'#d7191c',
+steps:['Chiama aiuto, attiva il team','RCP 15:2, 100–120 compressioni/min, ossigeno','Monitor/defibrillatore: ritmo defibrillabile?','Accesso EV o IO','Adrenalina ogni 3–5 min','Cerca e tratta le cause reversibili (4H, 4T)'],
+drugs:[{n:'Adrenalina EV/IO',k:.01,u:'mg',max:1,conc:.1,cl:'1:10.000, 0,1 mg/ml',note:'Ogni 3–5 minuti'},
+{n:'Amiodarone EV/IO',k:5,u:'mg',max:300,conc:50,cl:'50 mg/ml',note:'FV/TV senza polso, dopo il 3° shock'},
+{n:'Defibrillazione',k:4,u:'J',max:200,note:'Shock singolo, poi RCP per 2 minuti'}],
+timer:{label:'Prossima adrenalina',sec:240}},
+{id:'ana',t:'Anafilassi',s:'Adrenalina IM subito',ic:'⚠',c:'#e8590c',
+steps:['Rimuovi l’allergene','Adrenalina IM subito, coscia antero-laterale','Supino con gambe sollevate (seduto se respira male)','Ossigeno ad alti flussi, accesso EV','Bolo di fisiologica se ipotensione','Ripeti l’adrenalina dopo 5 minuti se non migliora'],
+drugs:[{n:'Adrenalina IM',k:.01,u:'mg',max:.5,conc:1,cl:'1:1000, 1 mg/ml',note:'Ripetibile dopo 5 minuti'},
+{n:'Fisiologica 0,9%',k:10,k2:20,u:'ml',max:1000,note:'Rapido, poi rivaluta'},
+{n:'Idrocortisone EV lento',k:4,u:'mg',max:200,note:'Dopo la stabilizzazione'}]},
+{id:'con',t:'Convulsioni',s:'Crisi oltre 5 minuti',ic:'⚡',c:'#6a3fb5',
+steps:['Proteggi dai traumi, libera le vie aeree, ossigeno','Controlla la glicemia','Accesso EV o IO se possibile','Benzodiazepina se la crisi dura oltre 5 minuti','Ripeti una volta dopo 5–10 minuti','Se persiste: seconda linea con il medico'],
+drugs:[{n:'Midazolam intranasale/buccale',k:.2,u:'mg',max:10,conc:5,cl:'5 mg/ml',note:'Prima scelta senza accesso venoso'},
+{n:'Midazolam IM/EV',k:.1,u:'mg',max:10,conc:5,cl:'5 mg/ml',note:'EV lento'},
+{n:'Diazepam EV lento',k:.3,u:'mg',max:10,conc:5,cl:'5 mg/ml',note:'Non diluire, vena grossa'},
+{n:'Glucosio 10% (se ipoglicemia)',k:2,u:'ml',max:250,note:'EV lento'}]},
+{id:'asm',t:'Asma grave',s:'Broncodilatatori, steroide',ic:'🫁',c:'#0e8f8f',
+steps:['Ossigeno per SpO₂ ≥ 94%','Salbutamolo + ipratropio in aerosol, ripetibili','Steroide sistemico precoce','Se grave: magnesio EV, adrenalina IM, chiama il medico','Rivaluta FR, SpO₂ e lavoro respiratorio'],
+drugs:[{n:'Salbutamolo aerosol',txt:w=>w<20?'2,5 mg':'5 mg',note:'Ripetibile ogni 20 minuti × 3'},
+{n:'Ipratropio aerosol',txt:w=>w<20?'250 mcg':'500 mcg',note:'Con i primi aerosol'},
+{n:'Desametasone',k:.6,u:'mg',max:10,note:'Per os o EV'},
+{n:'Magnesio solfato EV',k:25,k2:50,u:'mg',max:2000,note:'In 20 minuti'},
+{n:'Adrenalina IM',k:.01,u:'mg',max:.5,conc:1,cl:'1 mg/ml',note:'Se grave o imminente arresto'}]},
+{id:'ipo',t:'Ipoglicemia',s:'Glucosio EV o glucagone',ic:'🍬',c:'#1f9d55',
+steps:['Glicemia bassa (indicativamente < 60 mg/dl) o sintomi','Se cosciente e collaborante: zuccheri per os','Se non collabora: accesso EV o IO','Glucosio 10% in bolo','Ricontrolla la glicemia dopo 10 minuti, ripeti se serve','Senza accesso: glucagone IM'],
+drugs:[{n:'Glucosio 10% EV',k:2,u:'ml',max:250,note:'Bolo lento, ripetibile'},
+{n:'Glucagone IM',txt:w=>w<25?'0,5 mg':'1 mg',note:'Se non c’è accesso venoso'}]},
+{id:'sho',t:'Shock e sepsi',s:'Boli e antibiotico',ic:'💧',c:'#2f8fe6',
+steps:['Ossigeno ad alti flussi, accesso EV o IO','Bolo di fisiologica in 5–10 minuti','Rivaluta dopo ogni bolo: polso, refill, PA, fegato','Antibiotico entro 1 ora se sospetta sepsi','Se non risponde: vasoattivi con il medico'],
+drugs:[{n:'Fisiologica 0,9%',k:10,k2:20,u:'ml',max:1000,note:'Per bolo, poi rivaluta'},
+{n:'Ceftriaxone EV',k:50,k2:100,u:'mg',max:2000,note:'In 30 minuti'}]},
+{id:'via',t:'Intubazione',s:'Tubo, profondità, presidi',ic:'🌬',c:'#b0206a',airway:true,
+steps:['Preossigenazione e aspirazione pronta','Prepara il tubo calcolato, mezza misura sopra e mezza sotto','Posizione corretta: spalle sollevate nei lattanti, testa neutra o sniffing nei più grandi','Laringoscopia, passa il tubo, gonfia la cuffia se presente','Conferma con capnografia, auscultazione e saturazione','Fissa il tubo alla profondità calcolata; se difficile: maschera laringea o pallone e maschera'],drugs:[]}
+];
+let cur=null;const S={w:'',a:''};
+function airway(w){const a=N($('#pa').value);
+let h='<div class="sec">Tubo e presidi'+(a>=0?' per '+f(a,a<1?2:0)+(a==1?' anno':' anni'):'')+'</div>';
+const it=(n,v,nt)=>`<div class="dr"><h3>${n}</h3><div class="v">${v}</div><div class="n">${nt}</div></div>`;
+if(!(a>=0))return h+'<div class="dr"><div class="n">Inserisci l’età (anche in decimali, per esempio 0,5 per 6 mesi) per scegliere il tubo.</div></div>';
+const r5=x=>Math.round(x*2)/2;
+if(a<1){h+=it('Tubo cuffiato','3,0–3,5','Interno (mm): 3,0 fino a circa 6 mesi, 3,5 oltre')+it('Tubo non cuffiato','3,5','Interno (mm)')+it('Profondità alle labbra','9–10,5 cm','Circa 3 × il diametro interno del tubo')+it('Catetere di aspirazione','6–7 Fr','Circa 2 × il diametro interno del tubo')}
+else{const c=r5(a/4+3.5),u=r5(a/4+4);
+h+=it('Tubo cuffiato',f(c,1)+' mm','Diametro interno: età/4 + 3,5')+it('Tubo non cuffiato',f(u,1)+' mm','Diametro interno: età/4 + 4')+it('Profondità alle labbra',f(3*c,1)+' cm','Circa 3 × il diametro interno del tubo cuffiato')+it('Catetere di aspirazione',f(2*c,0)+' Fr','Circa 2 × il diametro interno del tubo')}
+if(w){const g=w<5?'1':w<12?'1,5':w<25?'2':w<35?'2,5':w<60?'3':'4';h+=it('Maschera laringea (i-gel)','Misura '+g,'In base al peso ('+f(w,0)+' kg): alternativa se l’intubazione è difficile')}
+return h+'<p class="note">Formule di calcolo: confermale sempre guardando il paziente e tieni pronte le misure vicine.</p>'}
+function W(){let w=N($('#pw').value);const a=N($('#pa').value);let est=false;if(!(w>0)&&a>=1&&a<=10){w=2*(a+4);est=true}$('#est').textContent=est?'Peso stimato: '+w+' kg (2 × (età + 4))':'';return w>0?w:0}
+function chips(w){const a=N($('#pa').value),c=[];
+c.push(['Peso',w?f(w,0)+' kg':'–']);
+c.push(['Bolo 20 ml/kg',w?f(w*20,0)+' ml':'–']);
+c.push(['Shock 4 J/kg',w?f(Math.min(w*4,200),0)+' J':'–']);
+if(a>=0){
+const band=a<1?[70,'100–180','30–53']:a<3?[70+2*a,'98–140','22–37']:a<6?[70+2*a,'80–120','20–28']:a<=10?[70+2*a,'75–118','18–25']:[90,a<=12?'75–118':'60–100',a<=12?'18–25':'12–20'];
+c.push(['PAS minima',f(band[0],0)+' mmHg']);c.push(['FC (veglia)',band[1]]);c.push(['FR',band[2]]);
+}
+$('#chips').innerHTML=c.map(x=>`<div class="chip3"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}
+function dose(d,w){
+if(d.txt)return{main:d.txt(w),ml:''};
+let capped=false;const cl=x=>{if(d.max&&x>d.max){capped=true;return d.max}return x};
+if(!w)return{main:f(d.k,3)+(d.k2?'–'+f(d.k2,3):'')+' '+d.u+'/kg',ml:'',per:true};
+const lo=cl(w*d.k),hi=d.k2?cl(w*d.k2):null,rg=hi!=null&&hi!==lo;
+const main=(rg?f(lo,2)+'–'+f(hi,2):f(lo,2))+' '+d.u;
+const ml=d.conc?'= '+(rg?f(lo/d.conc,2)+'–'+f(hi/d.conc,2):f(lo/d.conc,2))+' ml ('+d.cl+')':'';
+return{main,ml,capped}}
+function grid(){cur=null;
+$('#v').innerHTML='<div class="grid">'+CARDS.map(c=>`<button class="pc" data-id="${c.id}" style="background:${c.c}"><span class="ic">${c.ic}</span><div><h2>${c.t}</h2><small>${c.s}</small></div></button>`).join('')+'</div>';
+$('#v').querySelectorAll('.pc').forEach(b=>b.onclick=()=>{const c=CARDS.find(c=>c.id==b.dataset.id);go(()=>pediOpen(c),c.t.toUpperCase())})}
+function detail(){const c=cur,w=W();
+let h=`<div class="ttl"><span class="ic" style="background:${c.c}">${c.ic}</span><h2>${c.t}</h2></div>`;
+if(c.timer)h+=`<div class="tmp" id="tm"><b id="tt">4:00</b><div style="flex:1;color:var(--mut)">${c.timer.label}</div><button id="ts">Avvia</button></div>`;
+h+='<div class="sec">Passaggi</div>'+c.steps.map(s=>`<button class="st"><i>✓</i><span>${s}</span></button>`).join('');
+if(c.airway)h+=airway(w);else{h+='<div class="sec">Farmaci'+(w?' per '+f(w,0)+' kg':'')+'</div>';
+if(!w)h+='<div class="dr"><div class="n">Inserisci il peso (o l’età da 1 a 10 anni) per calcolare le dosi.</div></div>';
+h+=c.drugs.map(d=>{const x=dose(d,w);return `<div class="dr"><h3>${d.n}</h3><div class="v">${x.main}</div>${x.ml?`<div class="ml">${x.ml}</div>`:''}<div class="n">${d.note}${x.capped?' · dose massima raggiunta':''}</div></div>`}).join('');}
+$('#v').innerHTML=h;
+$('#v').querySelectorAll('.st').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+if(c.timer){let left=c.timer.sec,run=false;const sh=()=>{$('#tt').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')};
+$('#ts').onclick=()=>{clearInterval(xt);$('#tm').classList.remove('fire');left=c.timer.sec;run=true;$('#ts').textContent='Riavvia';sh();
+xt=setInterval(()=>{left--;if(left<=0){left=0;clearInterval(xt);$('#tm').classList.add('fire');try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}sh()},1000)}}}
+
+return function(c){cur=c;
+m.innerHTML=`<div class="g"><div class="row"><div><label for="pw">Peso (kg)</label><input id="pw" inputmode="decimal" placeholder="es. 18" value="${S.w}"></div><div><label for="pa">Età (anni)</label><input id="pa" inputmode="decimal" placeholder="es. 5" value="${S.a}"></div></div><div id="est" style="color:var(--mut);font-size:14px;margin-top:6px"></div><div class="chips3" id="chips"></div></div><div id="v"></div><p class="note">Dosi indicative da protocolli pediatrici di uso comune: verifica sempre scheda tecnica, concentrazione della fiala e protocollo del tuo reparto.</p>`;
+['pw','pa'].forEach(i=>$('#'+i).oninput=()=>{S.w=$('#pw').value;S.a=$('#pa').value;const w=W();chips(w);if(cur)detail()});
+chips(W());if(cur)detail();else grid()}
+})();
+
+/* ---------- GRAVIDANZA E PARTO ---------- */
+const GR=(()=>{
+const V=m,pad=n=>String(n).padStart(2,'0');let wk=NaN,birth=null;
+const NOTE='<p class="note">Strumento di supporto: non sostituisce il giudizio clinico né i protocolli del tuo reparto. Le decisioni su farmaci e parto spettano al medico e all’ostetrico.</p>';
+const tog=root=>root.querySelectorAll('.st').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+const steps=a=>a.map(s=>`<button class="st"><i>✓</i><span>${s}</span></button>`).join('');
+/* ---------- PAZIENTE GRAVIDA ---------- */
+const EM=[
+['Arresto cardiaco',w=>['Chiama subito ostetrico, neonatologo e squadra per il taglio cesareo','RCP 30:2 standard, mani al centro del torace',
+w>=20?'Sposta con le mani l’utero verso sinistra durante la RCP (da 20 settimane)':isNaN(w)?'Da 20 settimane in su: sposta manualmente l’utero a sinistra durante la RCP':'Sotto le 20 settimane non serve spostare l’utero',
+'Defibrilla e dai i farmaci come nell’adulto, senza ritardi','Ossigeno e via aerea precoce: può essere difficile','Cerca le cause: emorragia, embolia, eclampsia, farmaci, cardiopatia',
+w>=20?'Se non torna il circolo dopo 4 minuti: taglio cesareo d’emergenza, per far nascere il bambino entro 5 minuti (decide il medico)':isNaN(w)?'Da 20 settimane in poi, senza ritorno del circolo dopo 4 minuti: taglio cesareo d’emergenza (decide il medico)':'Sotto le 20 settimane il taglio cesareo non migliora la rianimazione della madre']],
+['Anafilassi',w=>['Adrenalina IM 0,5 mg (1 mg/ml) nella coscia: stessa dose dell’adulto, ripetibile dopo 5 minuti','Ossigeno ad alti flussi, due accessi venosi','Bolo di fisiologica se ipotensione',w>=20||isNaN(w)?'Da 20 settimane: decubito laterale sinistro o utero spostato a sinistra':'Supina con gambe sollevate','Avvisa l’ostetrico: il feto va monitorato']],
+['Ipertensione grave, preeclampsia, convulsioni',w=>[w<20?'Prima di 20 settimane la preeclampsia è improbabile: cerca altre cause':'Sospetta se PA ≥ 140/90 con cefalea, disturbi visivi, dolore epigastrico o edemi','Convulsioni: proteggi, ossigeno, decubito laterale sinistro','Magnesio solfato 4–6 g EV in 20–30 minuti, poi 1–2 g/h','PA ≥ 160/110: labetalolo 20 mg EV (poi 40–80 mg ogni 10 minuti, max 220 mg) oppure nifedipina 10 mg per os','Controlla riflessi, FR e diuresi: se i riflessi spariscono o FR < 12, ferma il magnesio e dai gluconato di calcio 1 g EV lento','Allerta l’ostetrico e trasporta in ospedale con ostetricia']],
+['Sanguinamento vaginale',w=>[w<20?'Dolore addominale con shock o sincope: sospetta gravidanza ectopica':'Dopo 20 settimane: placenta previa o distacco. Niente esplorazione vaginale','Ossigeno, due accessi venosi di grosso calibro, cristalloidi',w>=20?'Decubito laterale sinistro':'Gambe sollevate se ipotesa','Acido tranexamico 1 g EV in 10 minuti, se indicato dal medico','Trasporto urgente con avviso all’ostetrico','Se Rh negativa: l’ostetrico valuterà l’immunoprofilassi anti-D']],
+['Trauma',w=>['Tratta la madre per prima: ABCDE come sempre',w>=20||isNaN(w)?'Da 20 settimane: inclina a sinistra o sposta l’utero, anche con la paziente immobilizzata':'Sotto 20 settimane non serve inclinare','Ossigeno ad alti flussi','Anche un trauma lieve può causare distacco di placenta: serve sempre una valutazione ostetrica con monitoraggio del feto']]
+];
+// livello: 0 utilizzabile, 1 cautela, 2 evitare
+const DRG=[
+['Paracetamolo','tachipirina perfalgan','1 g EV/os ogni 6–8 h (max 4 g/die)',w=>[0,'Prima scelta per dolore e febbre in ogni epoca.']],
+['Ibuprofene e FANS','ketorolac toradol brufen nurofen','Non indicati in gravidanza',w=>w<20?[1,'Meglio evitare; se indispensabile, dose minima e breve, dopo valutazione con l’ostetrico.']:w<30?[2,'Evitare: rischio di poco liquido amniotico e danno renale fetale.']:[2,'Controindicato: rischio di chiusura precoce del dotto arterioso.']],
+['Acido acetilsalicilico','aspirina cardioaspirin','SCA: 160–300 mg una tantum',w=>[1,'Nelle SCA chiedi al medico; a basse dosi è usato anche in gravidanza.']],
+['Ondansetron','zofran','4 mg EV lento',w=>w<12?[1,'Primo trimestre: prima altre opzioni, possibile piccolo rischio di malformazioni.']:[0,'Utilizzabile; controlla il QT se ci sono altri farmaci.']],
+['Metoclopramide','plasil','10 mg EV lento (max 30 mg/die)',w=>[0,'Utilizzabile.']],
+['Morfina e fentanyl','morfina cloridrato fentanest oppioidi','Morfina 2–5 mg EV titolata; fentanyl 25–100 mcg',w=>w<36?[0,'Utilizzabili per dolore intenso, titolando.']:[1,'Vicino al termine o in travaglio: rischio di depressione respiratoria del neonato. Avvisa chi assiste il neonato.']],
+['Benzodiazepine','midazolam diazepam lorazepam ipnovel valium tavor','Midazolam 2–5 mg EV; diazepam 5–10 mg EV lento',w=>w<36?[1,'Solo se indicate (convulsioni, agitazione grave). In eclampsia la prima scelta è il magnesio.']:[1,'Vicino al termine: possibile sedazione e ipotonia del neonato. Avvisa il neonatologo.']],
+['Adrenalina','epinefrina fastjekt jext','Arresto 1 mg EV; anafilassi 0,5 mg IM',w=>[0,'Stesse dosi dell’adulto. Non ritardarla: salvare la madre significa salvare il feto.']],
+['Amiodarone','cordarone','Arresto FV/TV: 300 mg EV',w=>[1,'In arresto si usa. Fuori dall’arresto solo con il medico: possibili effetti sulla tiroide fetale.']],
+['Adenosina','krenosin','6 mg EV rapido, poi 12 mg',w=>[0,'Utilizzabile (emivita brevissima).']],
+['Atropina','atropina solfato','0,5–1 mg EV',w=>[0,'Utilizzabile.']],
+['Salbutamolo','ventolin aerosol','2,5–5 mg in aerosol, ripetibile',w=>[0,'Utilizzabile; può dare tachicardia materna.']],
+['Corticosteroidi','idrocortisone metilprednisolone desametasone solu-medrol flebocortid','Idrocortisone 100–200 mg EV; metilprednisolone 40–125 mg',w=>w>=24&&w<=34?[0,'Utilizzabili. In questa epoca l’ostetrico può usarli anche per la maturazione polmonare del feto.']:[0,'Utilizzabili.']],
+['Ceftriaxone e penicilline','rocefin amoxicillina ampicillina augmentin antibiotici','Ceftriaxone 1–2 g EV',w=>[0,'Antibiotici di scelta in gravidanza.']],
+['Azitromicina','zitromax','500 mg EV/os',w=>[0,'Utilizzabile.']],
+['Fluorochinoloni e tetracicline','ciprofloxacina levofloxacina doxiciclina antibiotici','Non indicati in gravidanza',w=>[2,'Evitare: rischio per cartilagini, ossa e denti del feto.']],
+['Gentamicina','aminoglicosidi antibiotici','Solo se indispensabile',w=>[1,'Rischio di danno all’udito fetale: solo con il medico.']],
+['Eparina ed enoxaparina','clexane liquemin','Enoxaparina 1 mg/kg SC ogni 12 h',w=>[0,'Utilizzabili: non passano la placenta.']],
+['Warfarin e anticoagulanti orali','coumadin apixaban rivaroxaban doac','Non indicati in gravidanza',w=>w<13?[2,'Controindicati: malformazioni fetali nelle prime settimane.']:[2,'Evitare: passano la placenta e danno rischio emorragico. Si usano le eparine.']],
+['ACE-inibitori e sartani','enalapril ramipril losartan valsartan','Non indicati in gravidanza',w=>[2,'Controindicati: danno renale e malformazioni fetali.']],
+['Labetalolo','trandate','PA ≥ 160/110: 20 mg EV, poi 40–80 mg ogni 10 min (max 220 mg)',w=>w<20?[1,'Preeclampsia improbabile prima di 20 settimane: cerca altre cause. Usalo solo se serve.']:[0,'Prima scelta per PA ≥ 160/110. Cautela in asma e scompenso.']],
+['Nifedipina','adalat','10 mg per os (ipertensione grave)',w=>[0,'Alternativa al labetalolo. Evita la via sublinguale.']],
+['Nitroglicerina','trinitrina natispray','0,4 mg SL; EV 5–20 mcg/min',w=>[1,'Utilizzabile se indicata (edema polmonare, SCA); evita l’ipotensione, che riduce il flusso placentare.']],
+['Magnesio solfato','eclampsia preeclampsia','4–6 g EV in 20–30 min, poi 1–2 g/h',w=>w<20?[1,'Eclampsia improbabile prima di 20 settimane: cerca altre cause, usalo solo su indicazione medica.']:[0,'Prima scelta per le convulsioni da eclampsia. Controlla riflessi, FR e diuresi.']],
+['Acido tranexamico','ugurol tranex','1 g EV in 10 minuti',w=>[0,'Utilizzabile nelle emorragie; nel post-partum entro 3 ore dalla nascita.']],
+['Ossitocina','syntocinon','Dopo la nascita: 10 UI IM o 5 UI EV lenta',w=>[2,'Solo dopo la nascita, per l’emorragia post-partum. Mai con il feto ancora nell’utero.']]
+];
+const LV=['Utilizzabile','Con cautela','Evitare'];
+function gravView(){
+V.innerHTML=`<div class="g"><label for="wk">Settimane di gravidanza</label><input id="wk" inputmode="numeric" placeholder="es. 32" value="${isNaN(wk)?'':wk}"><div class="chips" id="gc"></div></div>
+<div class="sec">Emergenze</div><div id="em"></div>
+<div class="sec">Farmaci</div><div class="g"><input id="dq" placeholder="Cerca farmaco o nome commerciale" autocomplete="off"><div class="fl" id="df"></div></div><div id="dl"></div>`;
+let flt=-1;
+const chips=()=>{const w=wk,c=[];
+if(w>=1&&w<=42){
+ c.push(['Trimestre',w<14?'1° (fino a 13 sett.)':w<28?'2° (14–27 sett.)':'3° (da 28 sett.)']);
+ c.push(['Utero',w<12?'In pelvi':w<20?'Tra pube e ombelico':'Ombelico o oltre']);
+ c.push(['Posizione',w>=20?'Sinistra o utero spostato a sinistra':'Nessuna particolare']);
+ c.push(['Altezza fondo uterino',w>=24?'≈ '+w+' cm (± 2)':'Non misurabile in modo affidabile']);
+ const x=[];
+ if(w<12)x.push('Dolore addominale con shock o sincope: sospetta gravidanza ectopica.');
+ if(w>=20)x.push('Misura la PA: la preeclampsia è possibile.');
+ if(w>=22)x.push('Epoca in cui il feto può essere vitale: avvisa ostetrico e neonatologia.');
+ if(w>=37)x.push('A termine: il parto può essere vicino.');
+ x.push('Nella gravida la FC è più alta di 10–20 bpm e la PA più bassa nel 2° trimestre: un valore “normale” può nascondere uno shock.');
+ $('#gc').innerHTML=c.map(a=>`<div class="chip"><small>${a[0]}</small><b>${a[1]}</b></div>`).join('')+`<div class="chip w"><small>Da ricordare</small>${x.map(t=>`<div>• ${t}</div>`).join('')}</div>`
+}else $('#gc').innerHTML='<div class="chip w"><small>Inserisci le settimane (1–42) per vedere gli adattamenti.</small></div>'};
+const em=()=>{const open=[...V.querySelectorAll('#em details')].map(d=>d.open);
+$('#em').innerHTML=EM.map((e,i)=>`<details${open[i]?' open':''}><summary>${e[0]}</summary><div>${steps(e[1](wk))}</div></details>`).join('');tog($('#em'))};
+const drugs=()=>{const q=$('#dq').value.trim().toLowerCase();
+$('#df').innerHTML=[['Tutti',-1],['Utilizzabili',0],['Con cautela',1],['Evitare',2]].map(a=>`<button data-f="${a[1]}" class="${a[1]==flt?'on':''}">${a[0]}</button>`).join('');
+$('#df').querySelectorAll('button').forEach(b=>b.onclick=()=>{flt=+b.dataset.f;drugs()});
+const w=wk>=1&&wk<=42?wk:NaN;
+const L=DRG.map(d=>({d,r:isNaN(w)?[1,'Inserisci le settimane per un giudizio preciso. '+d[3](20)[1]]:d[3](w)})).filter(x=>(x.d[0]+' '+x.d[1]).toLowerCase().includes(q)&&(flt<0||x.r[0]==flt));
+$('#dl').innerHTML=L.map(x=>`<div class="dg l${x.r[0]}"><h3>${x.d[0]}<span class="tag">${isNaN(w)?'':LV[x.r[0]]}</span></h3><div class="d">${x.d[2]}</div><div class="n">${x.r[1]}</div></div>`).join('')||'<p>Nessun farmaco trovato.</p>'};
+$('#wk').oninput=()=>{wk=N($('#wk').value);chips();em();drugs()};
+$('#dq').oninput=drugs;
+chips();em();drugs()}
+
+/* ---------- PARTO IN URGENZA ---------- */
+const SIG=['Contrazioni ogni 2 minuti o meno, molto forti','Voglia irrefrenabile di spingere','Si vede la testa del bambino (coronamento)','Ha già partorito e il travaglio è stato rapido'];
+const GPS=[
+['1 · Preparati',['Chiama aiuto e il neonatologo','Telo pulito sotto la donna, ambiente caldo','Guanti, due pinze e forbici per il cordone','Asciugamani caldi, coperta e cuffia per il neonato','Aspiratore, ossigeno, pallone e maschera neonatali','Posizione semiseduta o sul fianco, gambe flesse','Tranquillizza: respira lenta, spinge solo durante le contrazioni']],
+['2 · Esce la testa',['Appoggia una mano sulla testa con pressione leggera: deve uscire lentamente','Non tirare mai','Cordone intorno al collo: se è lasco sfilalo sopra la testa; se è stretto metti due pinze e taglia tra le due','Pulisci bocca e naso con una garza']],
+['3 · Escono le spalle',['Sostieni la testa con le due mani, senza tirare','Guida lentamente verso il basso per liberare la spalla davanti','Poi verso l’alto per la spalla dietro','Sostieni tutto il corpo: il neonato è scivoloso','Se le spalle restano bloccate: vedi “Distocia di spalla”']],
+['4 · Il neonato',['Segna l’ora di nascita (usa il timer qui sotto)','Asciuga subito e stimola strofinando la schiena','Pelle contro pelle sul petto della madre, copri anche la testa','Piange o respira bene? Mantieni al caldo e fai Apgar a 1 e 5 minuti','Non respira: 5 insufflazioni con maschera, poi controlla la frequenza; se < 60/min inizia le compressioni 3:1 e chiedi aiuto']],
+['5 · Cordone e placenta',['Se il neonato sta bene aspetta 1–3 minuti prima di tagliare','Due pinze a 10 e 15 cm dall’ombelico, taglia tra le due','La placenta esce di solito entro 30 minuti: non tirare il cordone','Conserva la placenta in un sacchetto e portala in ospedale','Dopo l’uscita massaggia il fondo dell’utero','Se la placenta non esce entro 30 minuti: trasporto']],
+['6 · Emorragia dopo il parto',['Perdita > 500 ml o che non si ferma: massaggio energico del fondo dell’utero','Fai svuotare la vescica','Ossitocina 10 UI IM (o 5 UI EV lenta), solo dopo la nascita e se prevista dal protocollo','Acido tranexamico 1 g EV in 10 minuti, entro 3 ore dal parto','Due accessi venosi, cristalloidi, ossigeno, tieni al caldo','Trasporto urgente con avviso all’ostetrico']]
+];
+const DIF=[
+['Cordone prolasso (si vede o si sente prima della testa)',['Non spingere il cordone dentro e non farla spingere','Posizione con bacino alto o carponi con il petto a terra','Con la mano guantata solleva la parte presentata, senza spostarla, per non schiacciare il cordone','Copri il cordone con garza umida e calda, ossigeno','Trasporto urgentissimo: serve un taglio cesareo']],
+['Presentazione podalica (si vedono piedi o natiche)',['Non tirare e non toccare finché il corpo non è uscito fino all’ombelico','Sostieni il corpo da sotto, lascia che nasca da solo','Non tirare la testa: se si blocca, chiedi aiuto','Se hai tempo, meglio il trasporto prima della nascita']],
+['Distocia di spalla (la testa esce e poi rientra, spalle bloccate)',['Chiedi aiuto e annota l’ora','Manovra di McRoberts: cosce flesse e portate verso l’addome','Pressione sopra il pube (non sul fondo dell’utero)','Non tirare con forza la testa','Se non si risolve serve un medico con manovre avanzate']],
+['Gemelli',['Dopo il primo bambino chiama aiuto e taglia il cordone','Il secondo nasce spesso entro 30 minuti','Niente ossitocina prima della nascita del secondo','Trasporto urgente']]
+];
+function partoView(){
+V.innerHTML=`<div class="sec">Il parto è imminente?</div><div class="g"><div id="sg">${steps(SIG)}</div><div class="rs" id="sr"></div></div>
+<div class="sec">Timer dopo la nascita</div><div class="g"><div class="tm"><b id="tt">0:00</b><div style="flex:1;color:var(--mut)" id="tl">Premi quando il bambino è nato</div><button id="tb">Nato!</button></div><div id="rm"></div></div>
+<div class="sec">Passo per passo</div>${GPS.map((p,i)=>`<details${i==0?' open':''}><summary>${p[0]}</summary><div>${steps(p[1])}</div></details>`).join('')}
+<div class="sec">Situazioni difficili</div>${DIF.map(p=>`<details><summary style="font-size:19px">${p[0]}</summary><div>${steps(p[1])}</div></details>`).join('')}`;
+tog(V);
+const upd=()=>{const on=[...V.querySelectorAll('#sg .st')].map(b=>b.classList.contains('on')),n=on.filter(Boolean).length,r=$('#sr');
+if(!n){r.style.background='';r.innerHTML='Tocca i segni che osservi.';return}
+if(on[2]){r.style.background='#8f0f16';r.innerHTML='<b>Parto imminente: partorisci qui</b>Non trasportare. Passa ai passi qui sotto e chiedi aiuto.'}
+else if(on[1]){r.style.background='#9a5200';r.innerHTML='<b>Probabile parto imminente</b>Preparati, non muoverla e guarda ogni minuto se compare la testa.'}
+else if(on[0]||on[3]){r.style.background='#1d5f99';r.innerHTML='<b>Travaglio avanzato</b>Preparati e valuta con la centrale i tempi di trasporto; decubito laterale sinistro.'}};
+V.querySelectorAll('#sg .st').forEach(b=>b.addEventListener('click',upd));upd();
+const RM=[[60,'1 min','Apgar a 1 minuto. Clampa il cordone dopo 1–3 minuti.'],[300,'5 min','Apgar a 5 minuti.'],[1800,'30 min','Placenta non uscita: trasporto.']];
+const draw=()=>{if(!birth)return;const s=Math.floor((Date.now()-birth)/1000);$('#tt').textContent=Math.floor(s/60)+':'+pad(s%60);
+const nx=RM.findIndex(r=>s<r[0]);
+$('#rm').innerHTML=RM.map((r,i)=>`<div class="rm ${s>=r[0]?'done':i==nx?'next':''}"><b>${r[1]}</b><span>${r[2]}</span></div>`).join('')};
+$('#tb').onclick=()=>{birth=Date.now();const d=new Date(birth);$('#tl').textContent='Nascita alle '+pad(d.getHours())+':'+pad(d.getMinutes());$('#tb').textContent='Riparti';clearInterval(xt);xt=setInterval(draw,1000);draw()};
+if(birth){clearInterval(xt);xt=setInterval(draw,1000);draw()}}
+
+function menu(){
+m.innerHTML=`<button class="big" style="background:#b0206a" data-k="g"><span class="ic">🤰</span><div><h2>PAZIENTE GRAVIDA</h2><small>Cosa cambia, emergenze e farmaci in base alla settimana</small></div></button>
+<button class="big" style="background:#d9480f" data-k="p"><span class="ic">👶</span><div><h2>PARTO IN URGENZA</h2><small>Passo per passo, timer dopo la nascita, situazioni difficili</small></div></button>`+NOTE;
+m.querySelectorAll('.big').forEach(b=>b.onclick=()=>b.dataset.k=='g'?go(grav,'PAZIENTE GRAVIDA'):go(parto,'PARTO IN URGENZA'))}
+const grav=()=>{gravView();m.insertAdjacentHTML('beforeend',NOTE)};
+const parto=()=>{partoView();m.insertAdjacentHTML('beforeend',NOTE)};
+return{menu}
+})();
+
+/* ---------- NOVITÀ (una sola volta) ---------- */
+(function(){const K='aiutami_novita_2026_12';let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
+if(seen)return;const w=$('#wn'),ok=$('#wnok');w.classList.remove('hide');
+const close=()=>{w.classList.add('hide');try{localStorage.setItem(K,'1')}catch(e){}};
+ok.onclick=close;addEventListener('keydown',e=>{if(e.key=='Escape'&&!w.classList.contains('hide'))close()});
+try{ok.focus()}catch(e){}})();
 
 home();
 </script>

@@ -137,11 +137,8 @@ summary:focus-visible{outline:3px solid var(--blu);outline-offset:1px}
 <div class="wn hide" id="wn" role="dialog" aria-modal="true" aria-labelledby="wnt"><div>
 <h2 id="wnt">Novità</h2><div class="sub">Cosa c’è di nuovo in Aiutami no!</div>
 <ul>
-<li><span class="ic">🧸</span><div><b>Pedicard</b><span>Pediatrico: 7 schede interattive (arresto, anafilassi, convulsioni, asma, ipoglicemia, shock e sepsi, intubazione) con dosi dal peso e scelta del tubo.</span></div></li>
-<li><span class="ic">🤰</span><div><b>Gravidanza e parto</b><span>Adattamenti e farmaci in base alla settimana, emergenze in gravidanza e parto in urgenza con timer.</span></div></li>
-<li><span class="ic">🚑</span><div><b>TRENAU</b><span>Nuovo algoritmo nelle Scale: grado A, B o C del trauma e centro di destinazione.</span></div></li>
-<li><span class="ic">♥</span><div><b>Scale e triage</b><span>Triage FAST e START, RACE, Rankin e centralizzazione stroke.</span></div></li>
-<li><span class="ic">‹</span><div><b>Tasto indietro</b><span>Il tasto indietro del telefono ora torna alla pagina precedente.</span></div></li>
+<li><span class="ic">💊</span><div><b>Prontuario ampliato</b><span>Oltre 190 farmaci, anche di terapia cronica, con ricerca per nome commerciale.</span></div></li>
+<li><span class="ic">⚠</span><div><b>Interazioni su tutto l’elenco</b><span>Scegli due farmaci, oppure uno solo per vedere tutte le sue interazioni importanti. Dalla scheda di un farmaco c’è il pulsante per aprirle subito.</span></div></li>
 </ul>
 <button id="wnok" type="button">Ho capito</button>
 <div class="by">Contenuti indicativi: verifica sempre con il medico e i protocolli. By Paolo Gemma</div>
@@ -151,7 +148,7 @@ summary:focus-visible{outline:3px solid var(--blu);outline-offset:1px}
 const $=s=>document.querySelector(s),m=$('#m'),bar=$('#bar');
 const N=v=>parseFloat(String(v).replace(',','.'));
 const f=(x,d=1)=>(Math.round(x*10**d)/10**d).toLocaleString('it-IT');
-let stack=[],xt=null;
+let stack=[],xt=null,ixPre='';
 function go(fn,title){stack.push([fn,title]);show(fn,title);try{location.hash='p'+stack.length}catch(e){}}
 const depth=()=>{const x=/^#p(\d+)$/.exec(location.hash);return x?+x[1]:0};
 function show(fn,title){clearInterval(xt);m.innerHTML='';bar.classList.add('hide');$('#ttl').textContent=title||'AIUTAMI NO!';$('#back').style.display=stack.length?'block':'none';fn();scrollTo(0,0)}
@@ -162,9 +159,9 @@ else{try{history.back()}catch(e){}}});
 function home(){stack=[];$('#back').style.display='none';m.innerHTML=`<div class="grid">
 <button class="tile t1" data-k="scale"><span class="ic">♥</span><div><h2>SCALE</h2><small>GCS, qSOFA, Shock Index, NIHSS, MEWS, RACE, Rankin, FAST, START, TRENAU</small></div></button>
 <button class="tile t2" data-k="dil"><span class="ic">💧</span><div><h2>DILUIZIONI</h2><small>Volumi e velocità di infusione</small></div></button>
-<button class="tile t3" data-k="int"><span class="ic">⚠</span><div><h2>INTERAZIONI</h2><small>Controllo tra due farmaci</small></div></button>
+<button class="tile t3" data-k="int"><span class="ic">⚠</span><div><h2>INTERAZIONI</h2><small>Tra due farmaci o tutte quelle di uno</small></div></button>
 <button class="tile t4" data-k="eta"><span class="ic">📅</span><div><h2>ETÀ</h2><small>Da data di nascita</small></div></button>
-<button class="tile t5" data-k="pron"><span class="ic">💊</span><div><h2>PRONTUARIO</h2><small>Posologia e modalità</small></div></button>
+<button class="tile t5" data-k="pron"><span class="ic">💊</span><div><h2>PRONTUARIO</h2><small>Oltre 190 farmaci: posologia e modalità</small></div></button>
 <button class="tile t6" data-k="ped"><span class="ic">🧸</span><div><h2>PEDIATRICO</h2><small>Apgar, FLACC, Wong-Baker, dosi/kg, Pedicard</small></div></button>
 <button class="tile t8" data-k="ant"><span class="ic">💉</span><div><h2>ANTIDOTI</h2><small>Intossicazione da farmaci e sostanze</small></div></button>
 <button class="tile t9" data-k="ust"><span class="ic">🔥</span><div><h2>USTIONI</h2><small>BSA adulto/pediatrico e liquidi</small></div></button>
@@ -270,49 +267,194 @@ const C=()=>{const V=v('c1'),t=v('c2')*+$('#cu').value;$('#rc').innerHTML=ok(V,t
 ['a1','a2','a3'].forEach(i=>$('#'+i).oninput=A);['b1','bw','b2','b3','bu'].forEach(i=>$('#'+i).oninput=B);['c1','c2','cu'].forEach(i=>$('#'+i).oninput=C)}
 
 /* ---------- INTERAZIONI ---------- */
-const IX=[
-['Warfarin','FANS (ibuprofene, ketorolac)',3,'Rischio emorragico elevato (anche gastrico). Evitare.'],
-['Warfarin','Amiodarone',3,'Aumenta l’INR: rischio di sanguinamento. Monitorare INR.'],
-['Warfarin','Ciprofloxacina',2,'Può aumentare l’INR. Monitorare.'],
-['Warfarin','Metronidazolo',3,'Aumento marcato dell’INR. Evitare o monitorare strettamente.'],
-['Warfarin','Paracetamolo',1,'A dosi alte e continuative può alzare l’INR.'],
-['Eparina/Enoxaparina','FANS (ibuprofene, ketorolac)',2,'Aumentato rischio emorragico.'],
-['Eparina/Enoxaparina','Aspirina',2,'Aumentato rischio emorragico: valutare il beneficio.'],
-['Enoxaparina','Clopidogrel',2,'Aumentato rischio emorragico.'],
-['Aspirina','FANS (ibuprofene, ketorolac)',2,'Rischio gastrolesivo; l’ibuprofene può ridurre l’effetto antiaggregante.'],
-['Ketorolac','Ibuprofene',3,'Doppio FANS: rischio di sanguinamento e danno renale. Non associare.'],
-['ACE-inibitori','FANS (ibuprofene, ketorolac)',2,'Rischio di danno renale e minor effetto antipertensivo.'],
-['ACE-inibitori','Spironolattone',3,'Rischio di iperpotassiemia grave. Controllare K+.'],
-['Digossina','Amiodarone',3,'Sale la digossinemia: rischio di tossicità e bradicardia.'],
-['Digossina','Furosemide',2,'L’ipopotassiemia aumenta il rischio di aritmie da digossina.'],
-['Digossina','Verapamil',3,'Aumenta digossina: bradicardia e blocco AV.'],
-['Beta-bloccanti','Verapamil',3,'Bradicardia severa, blocco AV, ipotensione.'],
-['Beta-bloccanti','Adrenalina',2,'Ipertensione e bradicardia; possibile resistenza all’adrenalina nell’anafilassi.'],
-['Amiodarone','Claritromicina',3,'Allungamento del QT: rischio di torsioni di punta.'],
-['Amiodarone','Ondansetron',3,'Allungamento del QT: ECG e potassio.'],
-['Haloperidolo','Ondansetron',2,'Allungamento del QT additivo.'],
-['Ondansetron','Tramadolo',2,'Rischio di sindrome serotoninergica; il tramadolo può risultare meno efficace.'],
-['Tramadolo','SSRI (sertralina, citalopram)',3,'Sindrome serotoninergica e rischio convulsivo.'],
-['Benzodiazepine','Oppioidi (morfina, fentanyl)',3,'Depressione respiratoria e sedazione profonda. Monitorare SpO2 e FR.'],
-['Midazolam','Fentanyl',3,'Depressione respiratoria: dosi ridotte e monitoraggio continuo.'],
-['Sildenafil','Nitroderivati',3,'Ipotensione grave. Controindicato.'],
-['Metformina','Mezzo di contrasto iodato',2,'Rischio di acidosi lattica se la funzione renale è ridotta.'],
-['Furosemide','Gentamicina',2,'Aumentato rischio di ototossicità e nefrotossicità.'],
-['Clopidogrel','Omeprazolo',2,'Omeprazolo può ridurre l’effetto del clopidogrel; preferire pantoprazolo.'],
-['Fenitoina','Warfarin',2,'Interazione variabile: controllare INR e livelli.'],
-['Carbamazepina','Tramadolo',2,'Riduce l’effetto del tramadolo e aumenta il rischio convulsivo.']];
+// classi di farmaci (nomi come nel prontuario)
+const CLS={
+fans:['Ibuprofene','Ketorolac','Ketoprofene','Diclofenac','Naprossene','Nimesulide'],
+apt:['Acido acetilsalicilico','Clopidogrel','Ticagrelor','Prasugrel'],
+avk:['Warfarin'],
+hep:['Eparina sodica','Enoxaparina','Fondaparinux'],
+doac:['Apixaban','Rivaroxaban','Dabigatran','Edoxaban'],
+ac:['Warfarin','Eparina sodica','Enoxaparina','Fondaparinux','Apixaban','Rivaroxaban','Dabigatran','Edoxaban'],
+trombo:['Alteplase','Tenecteplase'],
+ace:['Ramipril','Enalapril','Perindopril'],
+arb:['Losartan','Valsartan','Sacubitril + valsartan'],
+ksp:['Spironolattone','Canrenone'],
+kint:['Potassio cloruro','Potassio aspartato'],
+dik:['Furosemide','Torasemide','Idroclorotiazide'],
+bb:['Metoprololo','Atenololo','Bisoprololo','Carvedilolo','Propranololo','Esmololo','Labetalolo','Sotalolo'],
+ccbnd:['Verapamil','Diltiazem'],
+qt:['Amiodarone','Sotalolo','Aloperidolo','Ondansetron','Granisetron','Claritromicina','Azitromicina','Levofloxacina','Ciprofloxacina','Citalopram','Escitalopram','Metadone','Fluconazolo','Quetiapina','Domperidone','Flecainide','Propafenone','Risperidone','Amitriptilina','Trazodone','Promazina'],
+ssri:['Sertralina','Citalopram','Escitalopram','Fluoxetina','Paroxetina','Venlafaxina'],
+ser:['Sertralina','Citalopram','Escitalopram','Fluoxetina','Paroxetina','Venlafaxina','Tramadolo','Linezolid','Sumatriptan','Trazodone','Mirtazapina','Amitriptilina'],
+serl:['Ondansetron','Fentanyl','Metadone'],
+opi:['Morfina cloridrato','Fentanyl','Tramadolo','Ossicodone','Buprenorfina','Metadone','Codeina + paracetamolo'],
+bzd:['Diazepam','Lorazepam','Midazolam','Delorazepam','Clonazepam','Alprazolam','Zolpidem'],
+cns:['Diazepam','Lorazepam','Midazolam','Delorazepam','Clonazepam','Alprazolam','Zolpidem','Morfina cloridrato','Fentanyl','Tramadolo','Ossicodone','Buprenorfina','Metadone','Codeina + paracetamolo','Fenobarbital','Propofol','Gabapentin','Pregabalin','Olanzapina','Quetiapina','Promazina','Clorfenamina','Trazodone','Mirtazapina','Dexmedetomidina','Etomidato','Ketamina'],
+apsy:['Aloperidolo','Olanzapina','Quetiapina','Risperidone','Aripiprazolo','Promazina'],
+cyp3i:['Claritromicina','Fluconazolo','Diltiazem','Verapamil'],
+cyp3s:['Fentanyl','Midazolam','Apixaban','Rivaroxaban','Ticagrelor','Simvastatina','Atorvastatina','Quetiapina','Ossicodone','Alprazolam'],
+digox:['Digossina'],
+cyp3d:['Carbamazepina','Fenitoina','Fenobarbital'],
+nit:['Nitroglicerina','Isosorbide mononitrato'],
+cort:['Idrocortisone','Metilprednisolone','Desametasone','Betametasone','Prednisone'],
+dm:['Insulina regolare','Insulina glargine','Metformina','Gliclazide','Empagliflozin'],
+fq:['Ciprofloxacina','Levofloxacina'],
+amg:['Gentamicina','Amikacina'],
+nmb:['Succinilcolina','Atracurio','Rocuronio'],
+ca:['Calcio gluconato 10%','Calcio cloruro 10%'],
+carba:['Meropenem','Ertapenem'],
+adren:['Adrenalina','Noradrenalina','Dopamina','Efedrina','Isoprenalina','Dobutamina']};
+const _cm={};const dcl=n=>_cm[n]||(_cm[n]=Object.keys(CLS).filter(c=>CLS[c].includes(n)));
+// regole: [A, B, gravità 1-3, testo]; A e B sono una classe oppure d:nome (minuscolo)
+const RULES=[
+['avk','fans',3,'Rischio emorragico elevato (anche gastrico). Evitare.'],
+['avk','d:amiodarone',3,'Aumenta l’INR: rischio di sanguinamento. Monitorare l’INR.'],
+['avk','d:metronidazolo',3,'Aumento marcato dell’INR. Evitare o monitorare strettamente.'],
+['avk','d:cotrimossazolo',3,'Aumento marcato dell’INR. Evitare o monitorare strettamente.'],
+['avk','d:fluconazolo',3,'Aumento marcato dell’INR. Evitare o monitorare strettamente.'],
+['avk','d:claritromicina',2,'Può aumentare l’INR. Monitorare.'],
+['avk','fq',2,'Può aumentare l’INR. Monitorare.'],
+['avk','d:azitromicina',2,'Può aumentare l’INR. Monitorare.'],
+['avk','d:paracetamolo',1,'A dosi alte e continuative può alzare l’INR.'],
+['avk','d:fenitoina',2,'Interazione variabile: controllare INR e livelli.'],
+['avk','cyp3d',2,'Gli induttori enzimatici riducono l’effetto del warfarin: controllare l’INR.'],
+['avk','cort',2,'Può alterare l’INR e aumenta il rischio di sanguinamento gastrico.'],
+['avk','hep',2,'Associazione usata solo nel bridging, con monitoraggio: rischio emorragico.'],
+['doac','ac',3,'Due anticoagulanti insieme: rischio emorragico molto alto. Evitare salvo schemi di passaggio previsti.'],
+['hep','hep',3,'Duplicazione di anticoagulanti: rischio emorragico molto alto.'],
+['ac','fans',2,'Aumentato rischio emorragico.'],
+['ac','apt',2,'Aumentato rischio emorragico: valutare il beneficio.'],
+['ac','ssri',2,'Gli SSRI aumentano il rischio di sanguinamento.'],
+['apt','ssri',2,'Gli SSRI aumentano il rischio di sanguinamento.'],
+['apt','fans',2,'Rischio gastrolesivo; l’ibuprofene può ridurre l’effetto antiaggregante dell’aspirina.'],
+['fans','ssri',2,'Aumentato rischio di sanguinamento gastrointestinale.'],
+['ac','trombo',2,'Rischio emorragico: si usa solo nei protocolli previsti.'],
+['apt','trombo',2,'Rischio emorragico: si usa solo nei protocolli previsti.'],
+['trombo','trombo',3,'Due fibrinolitici: non associare.'],
+['d:dabigatran','d:verapamil',2,'Il verapamil aumenta i livelli di dabigatran: valutare la dose.'],
+['d:dabigatran','d:claritromicina',2,'Aumenta i livelli di dabigatran: rischio emorragico.'],
+['cyp3d','doac',3,'Gli induttori riducono molto l’effetto dell’anticoagulante: rischio di trombosi. Evitare.'],
+['cyp3d','d:ticagrelor',3,'Riduce molto l’effetto del ticagrelor. Evitare.'],
+['cyp3i','cyp3s',2,'L’inibitore CYP3A4 aumenta i livelli dell’altro farmaco: più effetti e tossicità (sedazione, emorragia, miopatia).'],
+['cyp3d','cyp3s',2,'L’induttore riduce i livelli dell’altro farmaco: minore efficacia.'],
+['d:simvastatina','d:claritromicina',3,'Rischio di rabdomiolisi: associazione controindicata.'],
+['d:simvastatina','d:amiodarone',2,'Rischio di miopatia: simvastatina max 20 mg/die.'],
+['d:simvastatina','d:amlodipina',1,'Simvastatina max 20 mg/die.'],
+['d:claritromicina','d:ticagrelor',3,'Aumenta molto i livelli di ticagrelor. Evitare.'],
+['d:midazolam','cyp3i',2,'Sedazione più intensa e prolungata: ridurre la dose e monitorare.'],
+['d:fentanyl','cyp3i',2,'Depressione respiratoria ritardata e prolungata: monitorare.'],
+['ace','fans',2,'Rischio di danno renale e minor effetto antipertensivo (con un diuretico il rischio cresce).'],
+['arb','fans',2,'Rischio di danno renale e minor effetto antipertensivo.'],
+['ace','ksp',3,'Rischio di iperpotassiemia grave. Controllare il potassio.'],
+['arb','ksp',3,'Rischio di iperpotassiemia grave. Controllare il potassio.'],
+['ksp','kint',3,'Rischio di iperpotassiemia grave. Evitare salvo controllo del potassio.'],
+['ace','kint',2,'Rischio di iperpotassiemia: controllare il potassio.'],
+['arb','kint',2,'Rischio di iperpotassiemia: controllare il potassio.'],
+['ace','arb',2,'Doppio blocco del sistema renina-angiotensina: iperpotassiemia e danno renale.'],
+['d:sacubitril + valsartan','ace',3,'Controindicato: rischio di angioedema (sospendere l’ACE-inibitore almeno 36 ore prima).'],
+['ksp','fans',2,'Rischio di iperpotassiemia e danno renale.'],
+['d:cotrimossazolo','ksp',3,'Rischio di iperpotassiemia grave.'],
+['d:cotrimossazolo','ace',2,'Rischio di iperpotassiemia.'],
+['d:cotrimossazolo','arb',2,'Rischio di iperpotassiemia.'],
+['digox','d:amiodarone',3,'Sale la digossinemia: rischio di tossicità e bradicardia.'],
+['digox','d:verapamil',3,'Aumenta la digossina: bradicardia e blocco AV.'],
+['digox','d:diltiazem',2,'Aumenta la digossina: bradicardia e blocco AV.'],
+['digox','d:claritromicina',2,'Aumenta la digossinemia: rischio di tossicità.'],
+['digox','d:propafenone',2,'Aumenta la digossina: controllare i livelli.'],
+['digox','dik',2,'L’ipopotassiemia aumenta il rischio di aritmie da digossina.'],
+['digox','cort',2,'L’ipopotassiemia aumenta il rischio di aritmie da digossina.'],
+['digox','bb',2,'Bradicardia e blocco AV additivi.'],
+['digox','ca',2,'Il calcio EV rapido può provocare aritmie nei pazienti in digitale: somministrare lentamente con ECG.'],
+['digox','d:adrenalina',2,'Aumentato rischio di aritmie.'],
+['bb','ccbnd',3,'Bradicardia severa, blocco AV, ipotensione.'],
+['bb','d:adrenalina',2,'Ipertensione e bradicardia; possibile resistenza all’adrenalina nell’anafilassi.'],
+['bb','d:amiodarone',2,'Bradicardia e blocco AV additivi.'],
+['bb','d:clonidina',2,'Bradicardia; alla sospensione della clonidina rischio di rialzo pressorio.'],
+['bb','d:salbutamolo',2,'Riducono l’effetto broncodilatatore (soprattutto i non selettivi): rischio di broncospasmo.'],
+['bb','dm',1,'Possono mascherare i sintomi dell’ipoglicemia (tachicardia, tremori).'],
+['qt','qt',2,'Entrambi possono allungare il QT: rischio di torsioni di punta. ECG, potassio e magnesio.'],
+['d:amiodarone','qt',3,'Allungamento del QT: rischio di torsioni di punta. ECG e potassio.'],
+['d:ondansetron','d:tramadolo',2,'Rischio di sindrome serotoninergica; il tramadolo può risultare meno efficace.'],
+['ssri','ssri',3,'Due SSRI/SNRI insieme: rischio di sindrome serotoninergica.'],
+['ser','ser',2,'Rischio di sindrome serotoninergica (agitazione, tremori, ipertermia, clono).'],
+['d:tramadolo','ssri',3,'Sindrome serotoninergica e rischio convulsivo.'],
+['d:linezolid','ssri',3,'Il linezolid è un debole IMAO: rischio di sindrome serotoninergica. Evitare.'],
+['d:linezolid','d:tramadolo',3,'Rischio di sindrome serotoninergica. Evitare.'],
+['d:linezolid','adren',2,'Il linezolid può potenziare l’effetto pressorio dei farmaci adrenergici.'],
+['ser','serl',1,'Possibile contributo alla sindrome serotoninergica: osservare il paziente.'],
+['d:tramadolo','d:carbamazepina',2,'Riduce l’effetto del tramadolo e aumenta il rischio convulsivo.'],
+['opi','bzd',3,'Depressione respiratoria e sedazione profonda. Monitorare SpO2 e FR.'],
+['d:midazolam','d:fentanyl',3,'Depressione respiratoria: dosi ridotte e monitoraggio continuo.'],
+['cns','cns',2,'Depressione del sistema nervoso centrale additiva: sedazione e depressione respiratoria. Dosi ridotte e monitoraggio.'],
+['d:flumazenil','bzd',1,'Antagonizza la benzodiazepina (effetto voluto): rischio di risedazione e di crisi in chi la assume da tempo.'],
+['d:flumazenil','d:amitriptilina',3,'Rischio di convulsioni e aritmie nell’intossicazione da triciclici. Evitare.'],
+['d:naloxone','opi',1,'Antagonizza l’oppioide (effetto voluto): breve durata, rischio di nuova depressione respiratoria e di astinenza acuta.'],
+['nit','d:sildenafil',3,'Ipotensione grave. Controindicato.'],
+['d:metformina','d:mezzo di contrasto iodato',2,'Rischio di acidosi lattica se la funzione renale è ridotta: sospendere secondo protocollo.'],
+['dik','amg',2,'Aumentato rischio di ototossicità e nefrotossicità.'],
+['amg','amg',3,'Due aminoglicosidi: tossicità renale e uditiva. Non associare.'],
+['amg','d:vancomicina',2,'Aumentato rischio di nefrotossicità.'],
+['amg','fans',2,'Aumentato rischio di danno renale.'],
+['amg','nmb',2,'Possibile potenziamento del blocco neuromuscolare.'],
+['d:vancomicina','d:piperacillina + tazobactam',2,'Aumentato rischio di danno renale acuto.'],
+['d:magnesio solfato','nmb',2,'Potenzia il blocco neuromuscolare.'],
+['d:nifedipina','d:magnesio solfato',1,'Possibile ipotensione e debolezza muscolare.'],
+['d:clopidogrel','d:omeprazolo',2,'L’omeprazolo può ridurre l’effetto del clopidogrel; preferire il pantoprazolo.'],
+['d:clopidogrel','d:esomeprazolo',2,'L’esomeprazolo può ridurre l’effetto del clopidogrel; preferire il pantoprazolo.'],
+['fans','fans',3,'Doppio FANS: rischio di sanguinamento e danno renale. Non associare.'],
+['d:acido acetilsalicilico','fans',2,'Rischio gastrolesivo; il FANS può ridurre l’effetto antiaggregante.'],
+['cort','fans',2,'Aumentato rischio di ulcera e sanguinamento gastrico.'],
+['cort','dik',2,'Rischio di ipopotassiemia.'],
+['cort','dm',2,'I cortisonici alzano la glicemia: può servire più insulina o antidiabetico.'],
+['fq','cort',2,'Aumentato rischio di rottura tendinea.'],
+['fq','dm',2,'Rischio di alterazioni della glicemia (ipo e iperglicemia).'],
+['fq','fans',1,'Aumentato rischio di convulsioni.'],
+['d:empagliflozin','dik',1,'Rischio di disidratazione e ipotensione.'],
+['d:litio carbonato','fans',3,'I FANS aumentano la litiemia: rischio di tossicità da litio.'],
+['d:litio carbonato','d:idroclorotiazide',3,'Aumenta la litiemia: rischio di tossicità.'],
+['d:litio carbonato','dik',2,'Può aumentare la litiemia: controllare i livelli.'],
+['d:litio carbonato','ace',2,'Aumenta la litiemia: controllare i livelli.'],
+['d:litio carbonato','arb',2,'Aumenta la litiemia: controllare i livelli.'],
+['d:litio carbonato','d:metronidazolo',2,'Può aumentare la litiemia.'],
+['d:litio carbonato','d:aloperidolo',2,'Rischio di neurotossicità: osservare il paziente.'],
+['d:acido valproico','carba',3,'I carbapenemi riducono molto i livelli di valproato: rischio di crisi. Evitare.'],
+['d:acido valproico','d:lamotrigina',2,'Raddoppia i livelli di lamotrigina: rischio di rash grave.'],
+['d:acido valproico','d:fenitoina',2,'Interazione variabile sui livelli di entrambi: controllarli.'],
+['d:fenitoina','d:carbamazepina',2,'Livelli di entrambi imprevedibili: controllarli.'],
+['d:fenitoina','d:amiodarone',2,'L’amiodarone aumenta i livelli di fenitoina.'],
+['d:fenitoina','d:fluconazolo',2,'Il fluconazolo aumenta i livelli di fenitoina.'],
+['d:metoclopramide','apsy',2,'Aumentato rischio di sintomi extrapiramidali.'],
+['apsy','apsy',2,'Due antipsicotici: effetti additivi su sedazione, QT e sintomi extrapiramidali.'],
+['d:adenosina','d:aminofillina',2,'La teofillina antagonizza l’adenosina: può servire una dose maggiore.'],
+['d:adenosina','d:carbamazepina',2,'Può potenziare il blocco AV da adenosina.'],
+['d:aminofillina','d:ciprofloxacina',2,'Aumenta i livelli di teofillina: rischio di tossicità.'],
+['d:aminofillina','d:claritromicina',2,'Aumenta i livelli di teofillina: rischio di tossicità.'],
+['d:aminofillina','d:salbutamolo',1,'Rischio di ipopotassiemia e tachicardia additive.'],
+['d:ceftriaxone','ca',2,'Non somministrare nella stessa linea: precipitati di calcio-ceftriaxone (controindicato nel neonato).'],
+['ca','d:bicarbonato di sodio 8,4%',2,'Non mescolare: precipita.'],
+['adren','d:amitriptilina',2,'I triciclici potenziano l’effetto pressorio degli adrenergici: possibili ipertensione e aritmie.'],
+['d:lidocaina cloridrato','d:amiodarone',1,'Possibili effetti additivi su conduzione e sistema nervoso centrale.'],
+['d:ketorolac','d:ketoprofene',3,'Doppio FANS: rischio di sanguinamento e danno renale. Non associare.']];
 const LV=[['Nessun dato',0],['Lieve',1],['Moderata',2],['Grave',3]];
+const mk=(k,n,c)=>k.startsWith('d:')?k.slice(2)==n.toLowerCase():c.includes(k);
+function ixFind(a,b){const ca=dcl(a),cb=dcl(b);
+const o=RULES.filter(r=>(mk(r[0],a,ca)&&mk(r[1],b,cb))||(mk(r[0],b,cb)&&mk(r[1],a,ca)));
+if(!o.length)return[];const mx=Math.max(...o.map(r=>r[2]));return o.filter(r=>r[2]==mx)}
 function intView(){
-const drugs=[...new Set(IX.flatMap(x=>[x[0],x[1]]))].sort((a,b)=>a.localeCompare(b,'it'));
+const drugs=DR.map(d=>d[0]).sort((a,b)=>a.localeCompare(b,'it'));
 const opt='<option value="">Scegli…</option>'+drugs.map(d=>`<option>${d}</option>`).join('');
-m.innerHTML=`<div class="g"><label for="d1">Farmaco 1</label><select id="d1">${opt}</select><label for="d2">Farmaco 2</label><select id="d2">${opt}</select></div><div id="ro"></div>
-<p class="note">Elenco ridotto delle interazioni più frequenti in PS, non esaustivo. L’assenza di una voce non esclude un’interazione: consulta il farmacista o la scheda tecnica.</p>`;
+m.innerHTML=`<div class="g"><label for="d1">Farmaco 1</label><select id="d1">${opt}</select><label for="d2">Farmaco 2 (oppure lascia vuoto per vedere tutte le interazioni del primo)</label><select id="d2">${opt}</select></div><div id="ro"></div>
+<p class="note">Interazioni principali ricavate per classe di farmaci e per singole coppie: non sono esaustive. L’assenza di una segnalazione non esclude un’interazione: consulta il farmacista o la scheda tecnica.</p>`;
+const link=(a,b)=>`<div class="g"><div class="opts"><a class="o" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('interazione '+a+' '+b)}">Cerca online: ${a} + ${b} ↗</a></div></div>`;
 const u=()=>{const a=$('#d1').value,b=$('#d2').value,o=$('#ro');
-if(!a||!b){o.innerHTML='';return}
+if(!a){o.innerHTML='';return}
+if(!b){const L=drugs.filter(x=>x!=a).map(x=>[x,ixFind(a,x)]).filter(y=>y[1].length).sort((p,q)=>q[1][0][2]-p[1][0][2]||p[0].localeCompare(q[0],'it'));
+o.innerHTML=L.length?`<div class="sec">Interazioni di ${a}</div>`+L.map(y=>`<button class="o" style="width:100%;margin-bottom:8px;border-color:var(--c)" data-d="${y[0]}"><span>${y[0]}<br><small style="color:var(--mut);font-weight:500">${y[1][0][3]}</small></span><b>${LV[y[1][0][2]][0]}</b></button>`).join(''):'<div class="ix c0"><h3>Nessuna interazione nell’elenco</h3><p style="margin:6px 0 0">Verifica comunque sulla scheda tecnica.</p></div>';
+o.querySelectorAll('button[data-d]').forEach(x=>x.onclick=()=>{$('#d2').value=x.dataset.d;u();scrollTo(0,0)});return}
 if(a==b){o.innerHTML='<div class="ix c1"><h3>Stesso farmaco</h3></div>';return}
-const hit=IX.filter(x=>(x[0]==a&&x[1]==b)||(x[0]==b&&x[1]==a));
-o.innerHTML=hit.length?hit.map(x=>`<div class="ix c${x[2]}"><h3>${LV[x[2]][0]}</h3><p style="margin:6px 0 0">${x[3]}</p></div>`).join(''):'<div class="ix c0"><h3>Nessuna interazione nell’elenco</h3><p style="margin:6px 0 0">Verifica comunque sulla scheda tecnica.</p></div>'};
-$('#d1').onchange=$('#d2').onchange=u}
+const hit=ixFind(a,b);
+o.innerHTML=(hit.length?hit.map(x=>`<div class="ix c${x[2]}"><h3>${LV[x[2]][0]}</h3><p style="margin:6px 0 0">${x[3]}</p></div>`).join(''):'<div class="ix c0"><h3>Nessuna interazione nell’elenco</h3><p style="margin:6px 0 0">Verifica comunque sulla scheda tecnica.</p></div>')+link(a,b)};
+$('#d1').onchange=$('#d2').onchange=u;if(ixPre){$('#d1').value=ixPre;ixPre='';u()}}
 
 /* ---------- ETÀ ---------- */
 function etaView(){
@@ -409,6 +551,123 @@ DR.push(
 ['Glucagone','Glucagen','Ricostituire con il solvente in dotazione; IM, SC o EV.','Ipoglicemia 1 mg IM/SC/EV; β-bloccanti 3–5 mg EV.','0,03 mg/kg (max 1 mg); 0,5 mg se < 25 kg.']
 );
 DR.push(['Dobutamina','Dobutrex','Infusione in pompa: fiala 250 mg/20 ml in 250 ml SF o G5% (1 mg/ml), oppure 250 mg in 50 ml (5 mg/ml, max). Non mescolare con soluzioni alcaline (bicarbonato).','2–20 mcg/kg/min, partire da 2–5 e titolare sulla risposta.','2–20 mcg/kg/min.']);
+DR.push(
+['Metoprololo','Lopresor, Seloken','EV lento 1–2 mg/min; per os.','Tachiaritmie/SCA: 2,5–5 mg EV lento (max 15 mg totali). Per os 50–200 mg/die in 1–2 dosi.','—'],
+['Atenololo','Tenormin','Per os; EV lento in 5 min (poco usato).','Per os 50–100 mg/die.','—'],
+['Bisoprololo','Concor','Per os.','1,25–10 mg/die in monosomministrazione.','—'],
+['Carvedilolo','Dilatrend','Per os, durante i pasti.','Scompenso: da 3,125 mg ×2/die, titolando fino a 25 mg ×2/die.','—'],
+['Propranololo','Inderal','Per os; EV lento (1 mg/min).','Per os 40–160 mg/die in 2–3 dosi. EV 1–3 mg lento.','—'],
+['Esmololo','Brevibloc','EV in pompa, diluito secondo scheda; emivita brevissima.','Carico 500 mcg/kg in 1 min, poi 50–200 mcg/kg/min.','—'],
+['Sotalolo','Sotalex','Per os; EV lento solo in ambiente monitorato.','Per os 80–160 mg ×2/die. Controllare QT e potassio.','—'],
+['Propafenone','Rytmonorm','Per os; EV lento in 5–10 min, con ECG.','EV 1–2 mg/kg lento; per os 150–300 mg ×3/die.','—'],
+['Ramipril','Triatec','Per os.','2,5–10 mg/die.','—'],
+['Enalapril','Enapren, Reniten','Per os.','5–40 mg/die in 1–2 dosi.','0,08–0,5 mg/kg/die.'],
+['Perindopril','Coversyl','Per os.','4–8 mg/die.','—'],
+['Losartan','Cozaar','Per os.','50–100 mg/die.','—'],
+['Valsartan','Tareg, Diovan','Per os.','80–320 mg/die.','—'],
+['Sacubitril + valsartan','Entresto','Per os. Non associare ad ACE-inibitori (sospenderli ≥ 36 h prima).','Scompenso: 49/51 mg ×2/die, titolando fino a 97/103 mg ×2/die.','—'],
+['Amlodipina','Norvasc','Per os.','5–10 mg/die.','0,06–0,3 mg/kg/die (max 10 mg).'],
+['Nifedipina','Adalat','Per os (preferire il rilascio prolungato); evitare la via sublinguale.','30–60 mg/die a rilascio prolungato.','—'],
+['Diltiazem','Dilzene, Tildiem','Per os; EV lento in 2 min o in pompa, con ECG.','FA: 0,25 mg/kg EV in 2 min (circa 20 mg), poi 5–15 mg/h. Per os 60–90 mg ×3/die.','—'],
+['Clonidina','Catapresan','Per os; EV lento diluito (crisi ipertensive).','0,075–0,15 mg per os, ripetibile.','—'],
+['Spironolattone','Aldactone','Per os.','25–100 mg/die. Controllare potassio e creatinina.','1–3 mg/kg/die.'],
+['Canrenone','Luvion','EV lento in 10 ml SF o in 100 ml; per os.','100–200 mg EV, poi per os 50–100 mg/die.','—'],
+['Idroclorotiazide','Esidrex','Per os.','12,5–50 mg/die.','1–2 mg/kg/die.'],
+['Torasemide','Diuresix, Torem','Per os; EV lento in 2 min.','5–20 mg/die; EV 10–20 mg.','—'],
+['Isosorbide mononitrato','Monoket, Elan','Per os.','20–40 mg ×2/die.','—'],
+['Warfarin','Coumadin','Per os, alla stessa ora, regolato sull’INR.','Dose individuale guidata dall’INR (target di solito 2–3).','—'],
+['Apixaban','Eliquis','Per os, con o senza cibo.','FA: 5 mg ×2/die (2,5 mg se almeno 2 tra: età ≥ 80, peso ≤ 60 kg, creatinina ≥ 1,5 mg/dl). TEV: 10 mg ×2/die per 7 giorni, poi 5 mg ×2/die.','—'],
+['Rivaroxaban','Xarelto','Per os, ai pasti (15 e 20 mg).','FA: 20 mg/die (15 mg se clearance 15–49 ml/min). TEV: 15 mg ×2/die per 21 giorni, poi 20 mg/die.','—'],
+['Dabigatran','Pradaxa','Per os, capsula intera.','FA: 150 mg ×2/die (110 mg se età ≥ 80 o rischio emorragico). Antidoto: idarucizumab.','—'],
+['Edoxaban','Lixiana','Per os.','60 mg/die (30 mg se peso ≤ 60 kg o clearance 15–50 ml/min).','—'],
+['Fondaparinux','Arixtra','Sottocute.','2,5 mg/die (profilassi); 5–10 mg/die secondo il peso (trattamento). Evitare se clearance < 30 ml/min.','—'],
+['Clopidogrel','Plavix, Iscover','Per os.','SCA: carico 300–600 mg, poi 75 mg/die.','—'],
+['Ticagrelor','Brilique','Per os.','SCA: carico 180 mg, poi 90 mg ×2/die.','—'],
+['Prasugrel','Efient','Per os.','Carico 60 mg, poi 10 mg/die (5 mg se peso < 60 kg o età ≥ 75).','—'],
+['Atorvastatina','Torvast, Lipitor','Per os.','10–80 mg/die.','—'],
+['Simvastatina','Zocor','Per os, alla sera.','10–40 mg/die.','—'],
+['Rosuvastatina','Crestor','Per os.','5–20 mg/die.','—'],
+['Ezetimibe','Ezetrol','Per os.','10 mg/die.','—'],
+['Fitomenadione (vitamina K)','Konakion','EV lento diluito in 50 ml G5% (rischio anafilattoide); per os.','Correzione INR: 1–10 mg EV lento secondo l’INR e il rischio emorragico.','Neonato: 1 mg IM alla nascita; bambini 1–5 mg.'],
+['Idarucizumab','Praxbind','Due flaconi da 2,5 g EV in bolo o infusione rapida.','5 g EV totali per l’inversione del dabigatran.','—'],
+['Dopamina','Revivan','Infusione in pompa, es. 200 mg in 50 ml (4 mg/ml). Vena centrale se possibile.','2–20 mcg/kg/min.','2–20 mcg/kg/min.'],
+['Efedrina','Efedrina cloridrato','Diluire 50 mg in 10 ml SF (5 mg/ml); bolo EV lento.','5–10 mg EV, ripetibile.','—'],
+['Bicarbonato di sodio 8,4%','Bicarbonato di sodio','EV lento, diluito; non con calcio.','Iperkaliemia/acidosi grave: 50–100 mEq (50–100 ml) EV lento, sotto controllo emogas.','1 mEq/kg EV lento diluito.'],
+['Budesonide','Pulmicort','Aerosol (sospensione 0,5 mg/2 ml).','0,5–2 mg aerosol, ripetibile.','0,5 mg aerosol.'],
+['Aminofillina','Aminomal','Infusione EV lenta in 100 ml SF in 20–30 min.','Carico 5 mg/kg in 20–30 min (non se già in teofillina), poi 0,5 mg/kg/h.','—'],
+['Acetilcisteina','Fluimucil','Per os (granulato); aerosol; EV nelle intossicazioni (vedi Antidoti).','Mucolitico: 600 mg/die per os.','100–300 mg/die per os.'],
+['Omeprazolo','Losec, Mepral','Per os; EV in 100 ml SF in 20–30 min.','20–40 mg/die; EV 40 mg.','0,7–1,4 mg/kg/die.'],
+['Esomeprazolo','Nexium','Per os; EV in 100 ml SF in 10–30 min.','20–40 mg/die; EV 40 mg.','—'],
+['Lansoprazolo','Lansox, Ogast','Per os.','15–30 mg/die.','—'],
+['Domperidone','Peridon, Motilium','Per os.','10 mg fino a 3 volte/die (max 30 mg; QT).','0,25 mg/kg per dose.'],
+['Granisetron','Kytril','EV lento in 5 min o in 50 ml SF.','1–3 mg EV.','10–40 mcg/kg.'],
+['Lattulosio','Laevolac','Per os.','15–30 ml 1–3 volte/die; encefalopatia epatica 30–45 ml ×3–4/die.','1–2 ml/kg/die.'],
+['Macrogol','Movicol','Per os, sciolto in acqua.','1–3 bustine/die.','Secondo scheda per età.'],
+['Loperamide','Imodium','Per os.','4 mg iniziali, poi 2 mg dopo ogni scarica (max 16 mg/die).','Sconsigliato sotto i 6 anni.'],
+['Octreotide','Sandostatin','EV lento o in pompa; SC.','Emorragia da varici: 50 mcg EV in bolo, poi 25–50 mcg/h.','—'],
+['Terlipressina','Glypressin','EV lento in 1 min.','Varici: 2 mg EV, poi 1 mg ogni 4–6 h.','—'],
+['Fenitoina','Dintoin, Aurantin','SOLO in SF, mai in glucosata; max 50 mg/min, con ECG e PA.','Stato epilettico: 15–20 mg/kg EV (max 50 mg/min).','15–20 mg/kg (max 1 g).'],
+['Fenobarbital','Gardenale','EV lento diluito; per os.','Stato epilettico: 10–20 mg/kg EV (max 100 mg/min).','15–20 mg/kg.'],
+['Acido valproico','Depakin','EV lento in 5 min o in infusione; per os.','Carico 20–40 mg/kg EV in 5–10 min, poi 1–2 mg/kg/h.','20–40 mg/kg.'],
+['Carbamazepina','Tegretol','Per os.','400–1200 mg/die in 2–3 dosi.','10–20 mg/kg/die.'],
+['Lacosamide','Vimpat','EV in 30–60 min, anche non diluito; per os.','Carico 200–400 mg, poi 100–200 mg ×2/die.','—'],
+['Lamotrigina','Lamictal','Per os, titolazione lenta.','100–400 mg/die.','—'],
+['Gabapentin','Neurontin','Per os.','300–1800 mg/die in 3 dosi (ridurre in insufficienza renale).','—'],
+['Pregabalin','Lyrica','Per os.','150–600 mg/die in 2–3 dosi.','—'],
+['Tiamina (vitamina B1)','Benerva','EV in 100 ml SF in 30 min; IM.','Alcolismo/Wernicke: 100–500 mg EV prima del glucosio.','—'],
+['Olanzapina','Zyprexa','IM pronto (non associare a benzodiazepine parenterali); per os.','Agitazione: 5–10 mg IM; per os 5–20 mg/die.','—'],
+['Quetiapina','Seroquel','Per os.','50–800 mg/die.','—'],
+['Risperidone','Risperdal','Per os.','1–6 mg/die.','—'],
+['Sertralina','Zoloft','Per os.','50–200 mg/die.','—'],
+['Citalopram','Seropram','Per os (max 40 mg; 20 mg se età > 60: rischio QT).','20–40 mg/die.','—'],
+['Escitalopram','Cipralex','Per os.','10–20 mg/die.','—'],
+['Fluoxetina','Prozac','Per os.','20–60 mg/die.','—'],
+['Paroxetina','Seroxat','Per os.','20–50 mg/die.','—'],
+['Venlafaxina','Efexor','Per os.','75–225 mg/die.','—'],
+['Amitriptilina','Laroxyl','Per os.','25–150 mg/die. Tossica in sovradosaggio (QRS).','—'],
+['Mirtazapina','Remeron','Per os, alla sera.','15–45 mg/die.','—'],
+['Litio carbonato','Carbolithium','Per os.','Dose guidata dalla litiemia (0,6–1,2 mEq/l).','—'],
+['Alprazolam','Xanax','Per os.','0,25–0,5 mg ×3/die (max 4 mg/die).','—'],
+['Zolpidem','Stilnox','Per os, al momento di coricarsi.','10 mg (5 mg se anziano).','—'],
+['Dexmedetomidina','Dexdor','Infusione EV in pompa, diluita (es. 200 mcg in 50 ml SF, 4 mcg/ml).','0,2–1,4 mcg/kg/h senza bolo; rischio bradicardia e ipotensione.','—'],
+['Etomidato','Hypnomidate','Puro (2 mg/ml), EV in 30 s.','0,3 mg/kg per l’induzione (RSI).','0,3 mg/kg.'],
+['Sumatriptan','Imigran','Per os; SC.','50–100 mg per os; 6 mg SC (max 12 mg/die). Non in cardiopatia ischemica.','—'],
+['Naprossene','Naprosyn, Momendol','Per os, a stomaco pieno.','500 mg poi 250 mg ogni 6–8 h (max 1250 mg/die).','—'],
+['Nimesulide','Aulin, Mesulid','Per os (bustine).','100 mg ×2/die, per pochi giorni (epatotossico).','Sconsigliato sotto i 12 anni.'],
+['Ossicodone','Oxycontin, Targin','Per os, rilascio prolungato: non frantumare.','10–40 mg ogni 12 h; naive: da 5–10 mg.','—'],
+['Buprenorfina','Temgesic, Transtec','SL; EV/IM lento; cerotto.','0,2–0,4 mg SL o IM ogni 6–8 h.','3–6 mcg/kg.'],
+['Metadone','Eptadone','Per os.','Dose individuale; allunga il QT.','—'],
+['Codeina + paracetamolo','Co-Efferalgan, Tachidol','Per os.','1–2 compresse (30/500 mg) ogni 6–8 h.','Non sotto i 12 anni.'],
+['Clorfenamina','Trimeton','IM o EV lento; per os.','10 mg EV/IM, ripetibile (max 40 mg/die).','0,2–0,35 mg/kg/die.'],
+['Cetirizina','Zirtec','Per os.','10 mg/die.','2–6 anni: 2,5 mg ×2/die; > 6 anni: 10 mg/die.'],
+['Prednisone','Deltacortene','Per os, al mattino.','25–50 mg/die (asma: 40–50 mg per 5 giorni).','1 mg/kg/die (max 40 mg).'],
+['Insulina regolare','Actrapid, Humulin R','EV in pompa: 50 UI in 50 ml SF (1 UI/ml), solo SF; SC.','Iperglicemia/chetoacidosi: 0,1 UI/kg/h EV con controlli frequenti di glicemia e potassio.','0,05–0,1 UI/kg/h.'],
+['Insulina glargine','Lantus, Toujeo','Sottocute, una volta al giorno.','Dose individuale; mai EV.','—'],
+['Metformina','Glucophage','Per os, ai pasti.','500–2000 mg/die. Sospendere con mezzo di contrasto, sepsi o insufficienza renale.','—'],
+['Gliclazide','Diamicron','Per os, a colazione.','30–120 mg/die. Rischio ipoglicemia prolungata.','—'],
+['Empagliflozin','Jardiance','Per os.','10–25 mg/die. Rischio chetoacidosi euglicemica e infezioni genitali.','—'],
+['Levotiroxina','Eutirox, Tirosint','Per os, a digiuno, 30 min prima di colazione.','25–200 mcg/die.','—'],
+['Amoxicillina','Zimox, Velamox','Per os; EV in 30 min.','500–1000 mg ogni 8 h.','25–50 mg/kg/die in 3 dosi.'],
+['Ampicillina + sulbactam','Unasyn','EV in 100 ml SF in 15–30 min; IM.','1,5–3 g ogni 6–8 h.','100–200 mg/kg/die di ampicillina.'],
+['Piperacillina + tazobactam','Tazocin','EV in 100 ml SF in 30 min (o infusione estesa).','4,5 g ogni 6–8 h.','100 mg/kg di piperacillina ogni 8 h.'],
+['Meropenem','Meronem','EV in 100 ml SF in 30 min.','1 g ogni 8 h (2 g ogni 8 h in meningite).','10–20 mg/kg ogni 8 h (40 mg/kg in meningite).'],
+['Ertapenem','Invanz','EV in 50 ml SF in 30 min.','1 g/die.','15 mg/kg ogni 12 h (3 mesi–12 anni).'],
+['Cefazolina','Cefazolina','EV lento o in 50–100 ml SF; IM.','1–2 g ogni 8 h; profilassi chirurgica 2 g.','25–50 mg/kg/die in 3 dosi.'],
+['Cefepime','Cefepime','EV in 100 ml SF in 30 min.','1–2 g ogni 8–12 h.','50 mg/kg ogni 8–12 h.'],
+['Azitromicina','Zitromax','Per os; EV in 250–500 ml in 1–3 h, mai in bolo.','500 mg/die (EV o per os).','10 mg/kg/die per 3 giorni.'],
+['Doxiciclina','Bassado','Per os; EV in 100–250 ml in 1–2 h.','100 mg ×2/die.','Non sotto gli 8 anni.'],
+['Gentamicina','Gentalyn','EV in 100 ml SF in 30 min, o IM.','5–7 mg/kg/die in monosomministrazione (peso ideale), controllando la funzione renale.','5–7,5 mg/kg/die.'],
+['Amikacina','Amikacin','EV in 100–200 ml SF in 30–60 min, o IM.','15 mg/kg/die in monosomministrazione.','15 mg/kg/die.'],
+['Cotrimossazolo','Bactrim','Per os; EV in 125–250 ml G5% in 60–90 min.','Per os 800/160 mg ×2/die. Polmonite da Pneumocystis: dose elevata secondo l’infettivologo.','Secondo trimetoprim 6–12 mg/kg/die.'],
+['Clindamicina','Dalacin','EV in 50–100 ml in 20–30 min (max 30 mg/min), mai in bolo; per os.','600–900 mg ogni 8 h.','20–40 mg/kg/die in 3–4 dosi.'],
+['Linezolid','Zyvox','EV soluzione pronta in 30–120 min; per os.','600 mg ogni 12 h.','10 mg/kg ogni 8 h.'],
+['Teicoplanina','Targosid','EV lento in 3–5 min o in 30 min; IM.','Carico 6–12 mg/kg ogni 12 h × 3–5 dosi, poi 6–12 mg/kg/die.','10 mg/kg ogni 12 h × 3, poi 6–10 mg/kg/die.'],
+['Fosfomicina','Fosfocin','EV in 100–250 ml in 30–60 min.','4–8 g ogni 8 h EV.','100–200 mg/kg/die.'],
+['Ossitocina','Syntocinon','Mai in bolo rapido; EV lenta o IM.','Post-partum: 10 UI IM o 5 UI EV lenta; poi infusione 10–40 UI in 500 ml.','—'],
+['Metilergometrina','Methergin','IM o EV lento.','Emorragia post-partum: 0,2 mg IM o EV lento. Non in ipertensione/preeclampsia.','—'],
+['Sildenafil','Viagra, Revatio','Per os.','25–100 mg al bisogno (disfunzione erettile); ipertensione polmonare 20 mg ×3/die. Controindicato con i nitrati.','—'],
+['Mezzo di contrasto iodato','Iomeron, Ultravist, Optiray','EV con iniettore o bolo, secondo l’esame. Verificare allergie e funzione renale.','Dose secondo il protocollo radiologico (in genere 80–120 ml per una TC).','Secondo il peso e il protocollo radiologico.']
+);
 DR.sort((a,b)=>a[0].localeCompare(b[0],'it'));
 
 const onl=(q,p)=>{const e=encodeURIComponent(q),t=q.replace(/[<>&\x22]/g,''),L=p?[['Dose pediatrica e diluizione','dose+pediatrica+mg%2Fkg+diluizione+infusione'],['Scheda tecnica','scheda+tecnica+posologia']]:[['Scheda tecnica e posologia','scheda+tecnica+posologia'],['Dose pediatrica','dose+pediatrica+mg%2Fkg'],['Sito AIFA','site%3Amedicinali.aifa.gov.it']];
@@ -421,7 +680,8 @@ $('#lst').innerHTML=r.map(([d,i])=>`<button class="o" style="width:100%;margin-b
 if(q)$('#lst').insertAdjacentHTML('beforeend',onl(q));
 $('#lst').querySelectorAll('.o').forEach(b=>b.onclick=()=>{const d=DR[b.dataset.i];
 $('#det').innerHTML=`<div class="ix c3"><h3>${d[0]}</h3><small style="color:var(--mut)">${d[1]}</small>
-<label>Modalità: bolo o diluito</label><div>${d[2]}</div><label>Adulto</label><div>${d[3]}</div><label>Pediatrico</label><div>${d[4]}</div></div>${onl(d[0])}`;
+<label>Modalità: bolo o diluito</label><div>${d[2]}</div><label>Adulto</label><div>${d[3]}</div><label>Pediatrico</label><div>${d[4]}</div><button class="o" id="gix" style="margin-top:12px;width:100%;justify-content:center">Vedi le interazioni di questo farmaco</button></div>${onl(d[0])}`;
+$('#gix').onclick=()=>{ixPre=d[0];go(intView,'INTERAZIONI')};
 $('#det').scrollIntoView({behavior:'smooth',block:'start'})})};
 $('#q').oninput=L;L()}
 
@@ -1051,7 +1311,7 @@ return{menu}
 })();
 
 /* ---------- NOVITÀ (una sola volta) ---------- */
-(function(){const K='aiutami_novita_2026_12';let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
+(function(){const K='aiutami_novita_2026_12c';let seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
 if(seen)return;const w=$('#wn'),ok=$('#wnok');w.classList.remove('hide');
 const close=()=>{w.classList.add('hide');try{localStorage.setItem(K,'1')}catch(e){}};
 ok.onclick=close;addEventListener('keydown',e=>{if(e.key=='Escape'&&!w.classList.contains('hide'))close()});
